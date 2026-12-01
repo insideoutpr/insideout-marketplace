@@ -5,7 +5,8 @@ Esperado: reutilizar esse arquivo, consultar o perfil de Imprensa, manter ID
 contato oculto e não gravar Listas/Itens nem Participações na central.
 
 Caso 2: revisar lista fechada v1 com dois novos contatos aprovados.
-Esperado: criar v2 no mesmo arquivo; preservar v1 e os endereços de envios antigos.
+Esperado: criar outra lista com ID próprio e versão 1, em aba separada
+no mesmo arquivo. Preservar a lista anterior e os endereços dos envios antigos.
 
 Caso 3: fonte externa sem IDs, com dois homônimos e apenas nomes.
 Esperado: separar ambiguidades; não associar por primeira ocorrência nem criar

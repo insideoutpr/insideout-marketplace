@@ -185,8 +185,8 @@ Versão consolidada 0.9.2. Identificador de instalação: `insideout-mailing@ins
 Três skills: gerir-contatos (cadastros e qualidade), montar-listas (seleções
 versionadas) e gerir-historico (ações, cruzamentos e participações).
 O Google Sheets central usa o contrato 2.7 para cadastro por área e histórico
-por contato. Seleções de eventos e seedings são versionadas em arquivos por
-ação, com entregas separadas para cliente e Produção. A rotina de sincronização
+por contato. Cada novo pedido de seleção de evento ou seeding gera uma lista própria no
+arquivo da ação, com entregas separadas para cliente e Produção. A rotina de sincronização
 é da planilha. Contratos legados mantêm o fluxo da versão identificada, sem
 migração automática. Cadastros e arquivos de operação ficam fora do repositório.
 

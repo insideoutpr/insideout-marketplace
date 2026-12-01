@@ -17,12 +17,20 @@ em exportação pronta para envio. Endereço completo não prova que foi validad
 explique o que foi conferido. Não expor CPF ou perfil sensível em exportações
 logísticas se não forem necessários.
 
-Rascunhos podem ser editados após aprovação das mudanças. Para fechar, mostrar
-a seleção exata e pendências; obter decisão sobre cada pendência material.
-Preencher destinatário, endereço e CEP da versão fechada com os valores
-selecionados. Depois do fechamento, preservar a versão e criar outra para
-qualquer alteração de conteúdo ou seleção. Repetir critérios e seleção idênticos
-reutiliza a versão em vez de gerar duplicata.
+Cada pedido novo de seleção ou alteração gera uma lista independente,
+com novo ID, versão inicial 1 e aprovação própria, mesmo com nomes e
+critérios idênticos. Para uma alteração solicitada a partir de uma lista
+anterior, registre a origem e preserve integralmente a lista original.
+Para fechar a lista do próprio pedido, mostre a seleção exata e as
+pendências; obtenha decisão sobre as pendências materiais e congele os
+dados aprovados, incluindo destinatário, endereço e CEP quando necessários.
+
+Retomar a mesma operação autorizada apenas completa ou relê a lista que
+ela já criou. Registre em Origem a referência disponível do pedido e
+preserve seu ID ao retomar. Sem prova de que é a mesma operação,
+semelhança de nome, critérios, contatos ou campos não basta para retomar.
+Se o resultado anterior for incerto, confira o destino antes de gravar
+novamente; apresente conflitos em vez de sobrescrever.
 
 ## Histórico por contato
 
@@ -57,10 +65,9 @@ e entregues. Declare escopo e não conte itens de listas como pessoas únicas.
 ## Arquivo da ação e retorno do time
 
 Antes de criar, ler Ações.Arquivo da ação e validar o arquivo existente.
-Uma nova lista para a mesma ação usa o mesmo arquivo quando ele é adequado.
-Preservar ID lista e versões inteiras, registradas em _Controle; cada aba de
-trabalho referencia a versão correta. Fechamento preserva os dados daquela
-versão; revisão de seleção ou conteúdo cria outra aba/versão no mesmo arquivo.
+Uma nova lista para a mesma ação usa o mesmo arquivo quando ele é adequado,
+em aba própria e com registro próprio em _Controle. Ações com listas
+históricas mantêm os IDs e versões existentes para consulta.
 Não usar IMPORTRANGE ou fórmulas entre arquivos para reescrever versões fechadas.
 
 No retorno, confirmar o significado de cada coluna e o lote de fatos antes de

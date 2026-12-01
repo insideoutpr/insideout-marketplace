@@ -20,11 +20,12 @@ Quando ambos forem pedidos, entregar arquivos distintos por público, preservand
 a seleção e a versão por IDs. Dados logísticos não entram no arquivo cliente,
 nem ocultos. Respeitar pedido explícito de Excel em exportações/simulações.
 
-## Contrato 2.7 — criar ou revisar uma lista externa
+## Contrato 2.7 — criar listas externas
 
 1. Confirme finalidade, critérios e ação quando houver. Com critérios
    suficientes, inicie a seleção sem exigir validação adicional de briefing.
-   Leia Ações.Arquivo da ação e valide o destino. Se houver arquivo válido da ação, reutilize-o.
+   Leia Ações.Arquivo da ação e valide o destino. Um arquivo de ação
+   válido pode receber várias listas independentes.
    Se a ação não existir e for necessária, encaminhe a gerir-historico para
    cadastrá-la com os campos autorizados; não invente dados do evento.
 2. Consulte Contatos e o perfil da área, excluindo Situação na área = Arquivado,
@@ -33,15 +34,15 @@ nem ocultos. Respeitar pedido explícito de Excel em exportações/simulações.
 3. Apresente a seleção com razões e pendências; obtenha a aprovação do lote,
    respeitando a autorização já dada. Não completar ausências por plausibilidade.
 4. Salve a seleção em um Google Sheets separado da central, no arquivo da ação
-   ou em um novo arquivo autorizado. Siga o schema externo: _Controle para
-   metadados e versões; abas de trabalho para cada lista/versão. Crie apenas
+   ou em um novo arquivo autorizado. Aplique a regra de nova lista e
+   retomada da referência de listas e histórico. Use _Controle para
+   metadados e uma aba própria por lista. Crie apenas
    os campos úteis ao pedido e mantenha ID contato oculto em cada linha.
 5. Faça gerir-historico registrar o link autorizado em Ações.Arquivo da ação.
    Uma lista avulsa pode ter arquivo próprio sem criar ação fictícia.
 6. Para fechar, mostre a seleção exata, resolva pendências materiais e congele
    os dados aprovados, incluindo destinatário/endereço quando houver seeding.
-   Uma versão fechada permanece preservada; revisões criam nova versão/aba no
-   mesmo arquivo. Seleção e critérios idênticos reutilizam a versão existente.
+   Feche apenas a lista do próprio pedido e preserve as listas anteriores.
 7. Releia o arquivo externo, confira versão, contagens, exclusões, pendências,
    ID contato e link da ação. Não compartilhar por iniciativa própria.
 
@@ -70,13 +71,13 @@ automaticamente o destino só porque o plugin é mais novo.
    ou Contatos e Vínculos no 1.0. No 2.0,
    filtre categorias por token exato entre valores separados por ponto e vírgula. Não presumir que uma categoria é
    exclusiva nem excluir relações anteriores sem critério explícito.
-3. Pesquise listas existentes por nome, ação, finalidade e versão. Apresente
-   conflito antes de reutilizar, revisar ou criar outra.
+3. Aplique a regra de nova lista e retomada da referência de listas e
+   histórico. Verifique o destino e apresente conflitos antes de gravar.
 4. Entregue a seleção com razões e pendências. Solicite aprovação do lote e
    aceite exceções por contato.
 5. Grave somente Listas e Itens de lista aprovados, com chaves inequívocas.
 6. Antes de fechar, congele os dados escolhidos do destinatário e do endereço.
-   Uma lista já fechada só muda por nova versão.
+   Preserve listas anteriores, inclusive as fechadas.
 7. Releia lista e itens, confira contagens, exclusões e pendências.
 8. Exporte apenas os campos necessários, fora do plugin e sem compartilhar
    arquivos por iniciativa própria.

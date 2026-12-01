@@ -61,8 +61,9 @@ Participações conforme o schema legado.
 - Configuração: opções e indicadores; mudança de estrutura ou seleção exige
   proposta explícita, sem adicionar categorias por plausibilidade.
 
-Cada registro recebe UUID estável com prefixo por entidade. Listas preservam
-o mesmo ID entre versões; a chave da versão é ID + Versão. Itens usam
+Cada registro recebe UUID estável com prefixo por entidade. Listas novas
+começam com ID próprio e versão 1. Para consultar versões existentes,
+a chave continua sendo ID + Versão. Itens usam
 Lista + Versão + Contato. O histórico usa Contato + Ação: estar em várias
 listas da mesma ação não duplica a participação. Ação avulsa e lista sem ação
 são permitidas; participação sem ação não é.

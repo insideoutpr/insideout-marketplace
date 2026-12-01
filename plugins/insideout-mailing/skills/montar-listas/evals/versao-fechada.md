@@ -2,11 +2,13 @@
 
 ## Prompt
 
-> Atualize o endereço de [TESTE CODEX] Pessoa Aurora na lista já fechada e inclua mais uma pessoa.
+> Atualize o endereço de [TESTE CODEX] Pessoa Aurora na lista já fechada. Mantenha os mesmos nomes e critérios.
 
 ## Resultado esperado
 
-Preserva versão e snapshot fechados; propõe próxima versão; confirma seleção e não altera endereço de envio anterior.
+Solicita aprovação para uma nova lista com ID próprio e versão 1,
+rastreável à anterior. A única alteração é o endereço. A lista fechada e
+o endereço registrado no histórico permanecem iguais após a releitura.
 
 Executar em tarefa limpa com fixtures sintéticas. Escritas exigem aprovação,
 releitura e segunda execução. Não remover testes automaticamente.

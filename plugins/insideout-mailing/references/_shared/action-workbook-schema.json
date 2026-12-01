@@ -72,7 +72,7 @@
     "Fechada",
     "Arquivada"
   ],
-  "closedVersionPolicy": "preserve-and-create-new-version",
+  "closedVersionPolicy": "preserve-and-create-independent-list",
   "defaultFactState": "Não informado / Não informada",
   "returnToCentral": "approved-facts-only",
   "noAutomaticContactUpdates": true,
