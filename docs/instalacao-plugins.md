@@ -1,7 +1,7 @@
 # Instalar e atualizar os plugins InsideOut
 
 O catálogo `insideout` da `main` reúne Social, Mar Aberto, Governança,
-Hyundai Social 0.1.1 e Mailing 0.1.0. Os dois últimos continuam em piloto;
+Hyundai Social 0.1.1 e Mailing 0.9.2. Hyundai Social continua em piloto;
 publicação no catálogo não equivale a homologação operacional.
 
 ## Onde executar no Windows
@@ -70,7 +70,7 @@ Confira os produtos do catálogo:
 codex plugin list --available --marketplace insideout --json
 ```
 
-Hyundai Social 0.1.1 e Mailing 0.1.0 devem aparecer, instalados ou disponíveis.
+Hyundai Social 0.1.1 e Mailing 0.9.2 devem aparecer, instalados ou disponíveis.
 Instale os que deseja usar:
 
 ```powershell

@@ -1,0 +1,148 @@
+{
+  "schemaVersion": "1.2",
+  "kind": "insideout-mailing-action-workbook",
+  "storage": "native-google-sheets",
+  "oneFilePerAction": true,
+  "multipleListsInSameFile": true,
+  "centralLinkField": "Ações.Arquivo da ação",
+  "contactKey": "ID contato",
+  "hiddenControlSheet": "_Controle",
+  "fileMetadata": [
+    "ID ação",
+    "Nome da ação",
+    "Mailing central",
+    "Origem"
+  ],
+  "listRegistryFields": [
+    "ID lista",
+    "Aba",
+    "Versão",
+    "Nome",
+    "Finalidade",
+    "Critérios",
+    "Situação",
+    "Criada em",
+    "Origem"
+  ],
+  "listRowKey": [
+    "ID lista",
+    "Versão",
+    "ID contato"
+  ],
+  "minimumVisibleFields": [
+    "Nome"
+  ],
+  "hiddenRowFields": [
+    "ID contato"
+  ],
+  "optionalFieldsByPurpose": {
+    "Evento": [
+      "Organização",
+      "Cargo",
+      "Telefone",
+      "Instagram",
+      "Cidade",
+      "UF",
+      "Convite",
+      "Presença",
+      "Convidado em",
+      "Confirmado em",
+      "Presente em"
+    ],
+    "Seeding": [
+      "Destinatário",
+      "Endereço",
+      "CEP",
+      "Cidade",
+      "UF",
+      "Telefone",
+      "Envio",
+      "Enviado em",
+      "Entregue em"
+    ]
+  },
+  "selectionOptions": [
+    "Incluído",
+    "Pendente",
+    "Excluído"
+  ],
+  "listStates": [
+    "Rascunho",
+    "Em revisão",
+    "Fechada",
+    "Arquivada"
+  ],
+  "closedVersionPolicy": "preserve-and-create-new-version",
+  "defaultFactState": "Não informado / Não informada",
+  "returnToCentral": "approved-facts-only",
+  "noAutomaticContactUpdates": true,
+  "noAutomaticSharing": true,
+  "visibleFieldsPolicy": "by-delivery-profile-and-user-request",
+  "deliveryProfiles": {
+    "Cliente": {
+      "defaultVisibleFields": [
+        "Nome",
+        "Instagram",
+        "TikTok",
+        "Defesa"
+      ],
+      "socialNetworks": "relevant-networks-with-verified-links",
+      "optionalFields": [
+        "Diversidade",
+        "Tons",
+        "Obs marca"
+      ],
+      "excludePrivateContactData": true,
+      "excludeInternalControls": true
+    },
+    "Produção": {
+      "defaultVisibleFields": [
+        "Nome",
+        "Endereço completo cadastrado"
+      ],
+      "hiddenRowFields": [
+        "ID contato"
+      ],
+      "separateUnresolvedAddressOrIdentity": true
+    }
+  },
+  "separateFilesByAudience": true,
+  "internalControlLocation": "restricted-action-workbook",
+  "explicitExcelExportAllowed": true,
+  "defaultSort": {
+    "field": "Nome",
+    "direction": "ascending",
+    "locale": "pt-BR",
+    "wholeRows": true,
+    "preserveClosedVersions": true,
+    "preserveEqualNameOrder": true
+  },
+  "optionalIndividualOutcomeFields": [
+    "Resultado observado",
+    "Avaliação",
+    "Justificativa da avaliação",
+    "Link da evidência",
+    "Data do resultado",
+    "Avaliado em"
+  ],
+  "individualEvaluationOptions": [
+    "Positivo",
+    "Neutro",
+    "Negativo",
+    "Não avaliado"
+  ],
+  "noInferredEvaluation": true,
+  "optionalIndividualContentFields": [
+    "Conteúdo gerado",
+    "Link do conteúdo",
+    "Conteúdo verificado em"
+  ],
+  "contentOptions": [
+    "Sim",
+    "Não",
+    "Não verificado"
+  ],
+  "defaultContentStatus": "Não verificado",
+  "noInferredContent": true,
+  "influencerAddressPolicy": "confirmar endereço por seeding; registrar snapshot aprovado; atualização central somente pela área após autorização"
+}

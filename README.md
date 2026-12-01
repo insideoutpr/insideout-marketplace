@@ -180,14 +180,15 @@ históricos da versão 0.2.2 estão em
 
 ## InsideOut Mailing
 
-Piloto 0.1.0 disponível no catálogo da `main`, junto ao Hyundai Social.
+Versão consolidada 0.9.2. Identificador de instalação: `insideout-mailing@insideout`.
 
 Três skills: gerir-contatos (cadastros e qualidade), montar-listas (seleções
 versionadas) e gerir-historico (ações, cruzamentos e participações).
-O estado vive em uma planilha Google Sheets nativa, com Contatos, Vínculos,
-Ações, Listas, Itens de lista, Participações e Configuração. A implantação
-inicial não é uma skill; arquivos reais e relatório restrito ficam fora
-do repositório. O Excel anterior permanece oficial durante o teste.
+O Google Sheets central usa o contrato 2.7 para cadastro por área e histórico
+por contato. Seleções de eventos e seedings são versionadas em arquivos por
+ação, com entregas separadas para cliente e Produção. A rotina de sincronização
+é da planilha. Contratos legados mantêm o fluxo da versão identificada, sem
+migração automática. Cadastros e arquivos de operação ficam fora do repositório.
 
 Instalação pela `main` e critérios de teste no
 [protocolo do Mailing](docs/mailing-pilot-test-protocol.md).

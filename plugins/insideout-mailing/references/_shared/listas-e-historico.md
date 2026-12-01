@@ -2,6 +2,11 @@
 
 ## Listas
 
+No contrato 2.7, as listas e suas versões ficam no arquivo externo da ação,
+conforme action-workbook-schema.json. Listas e Itens de lista na central são
+legado oculto, sem novas seleções. Uma seleção avulsa autorizada pode ter
+arquivo próprio sem inventar uma ação.
+
 Uma lista tem ID, versão inteira crescente, nome, finalidade e critérios.
 Pode estar ligada a uma ação existente. Itens referenciam a versão exata.
 Antes de montar, resolva tipo de contato, região, vínculo, finalidade e campos
@@ -19,7 +24,7 @@ selecionados. Depois do fechamento, preservar a versão e criar outra para
 qualquer alteração de conteúdo ou seleção. Repetir critérios e seleção idênticos
 reutiliza a versão em vez de gerar duplicata.
 
-## Participações
+## Histórico por contato
 
 Convite, presença e envio são dimensões independentes. Todos começam como
 `Não informado`/`Não informada` quando a fonte não declara o evento.
@@ -47,3 +52,32 @@ Listas externas nunca autorizam sobrescrever dados do contato.
 Apresente os cruzamentos e fatos a registrar antes da escrita.
 Consultas distinguem selecionados, convidados, confirmados, presentes, enviados
 e entregues. Declare escopo e não conte itens de listas como pessoas únicas.
+
+
+## Arquivo da ação e retorno do time
+
+Antes de criar, ler Ações.Arquivo da ação e validar o arquivo existente.
+Uma nova lista para a mesma ação usa o mesmo arquivo quando ele é adequado.
+Preservar ID lista e versões inteiras, registradas em _Controle; cada aba de
+trabalho referencia a versão correta. Fechamento preserva os dados daquela
+versão; revisão de seleção ou conteúdo cria outra aba/versão no mesmo arquivo.
+Não usar IMPORTRANGE ou fórmulas entre arquivos para reescrever versões fechadas.
+
+No retorno, confirmar o significado de cada coluna e o lote de fatos antes de
+registrar Histórico por contato. Usar ID contato quando válido e conferir identidade;
+ausência de ID exige cruzamento com evidência forte. Não associar homônimos por
+ordem de linha. ID desconhecido, contradição ou destino de envio divergente
+fica para revisão. Origem registra URL, aba/versão e recorte da fonte conhecido.
+Não criar Participação só porque um contato está selecionado na lista externa.
+
+## Formatos por público
+
+Para apresentações ao cliente e planilhas de produção, aplicar
+formatos-de-listas.md. São entregas distintas da mesma seleção/versionamento;
+não compartilhar o arquivo de operação com o cliente para ocultar endereços.
+
+
+Para contrato 2.7, aplicar a seção Influenciadores: atualização, valores e
+conteúdo do contrato compartilhado. Histórico de ações mostra só nomes de ações
+com participação comprovada; Conteúdo de seeding é separado, sem inferir
+publicação ou ausência dela por entrega/retorno. Ações usa os sete campos do schema.
