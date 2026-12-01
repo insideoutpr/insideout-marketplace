@@ -8,7 +8,7 @@
     "index": ".agent-smith/index.json",
     "skills": "plugins"
   },
-  "lastUpdated": "2026-10-22T00:00:00Z",
+  "lastUpdated": "2026-12-01T00:00:00Z",
   "components": [
     {
       "id": "mcp:insideout-hyundai-social:airtable",
@@ -182,6 +182,62 @@
       "name": "gerir-historico",
       "plugin": "insideout-mailing",
       "canonicalPath": "plugins/insideout-mailing/skills/gerir-historico/SKILL.md"
+    },
+    {
+      "id": "mcp:insideout-royal-face-social:google-drive",
+      "type": "mcp",
+      "name": "google-drive",
+      "plugin": "insideout-royal-face-social",
+      "canonicalPath": "plugins/insideout-royal-face-social/.app.json",
+      "description": "Conector obrigatório para os arquivos autorizados da Royal Face."
+    },
+    {
+      "id": "mcp:insideout-royal-face-social:gmail",
+      "type": "mcp",
+      "name": "gmail",
+      "plugin": "insideout-royal-face-social",
+      "canonicalPath": "plugins/insideout-royal-face-social/.app.json",
+      "description": "Conector opcional para e-mails indicados no briefing."
+    },
+    {
+      "id": "skill:insideout-royal-face-social:analyze-briefing",
+      "type": "skill",
+      "name": "analyze-briefing",
+      "plugin": "insideout-royal-face-social",
+      "canonicalPath": "plugins/insideout-royal-face-social/skills/analyze-briefing/SKILL.md",
+      "description": "Consolida briefing mensal, e-mails indicados e decisões de reunião da Royal Face em uma ficha para o grid, distinguindo confirmações, propostas e lacunas."
+    },
+    {
+      "id": "skill:insideout-royal-face-social:generate-grid",
+      "type": "skill",
+      "name": "generate-grid",
+      "plugin": "insideout-royal-face-social",
+      "canonicalPath": "plugins/insideout-royal-face-social/skills/generate-grid/SKILL.md",
+      "description": "Planeja o primeiro take mensal da Royal Face com oito posts de feed completos para a designer e sugestões complementares de Stories, a partir de ficha validada."
+    },
+    {
+      "id": "skill:insideout-royal-face-social:present-grid",
+      "type": "skill",
+      "name": "present-grid",
+      "plugin": "insideout-royal-face-social",
+      "canonicalPath": "plugins/insideout-royal-face-social/skills/present-grid/SKILL.md",
+      "description": "Gera HTML interno ou de revisão da cliente Royal Face com artes e legendas da mesma versão e feedback local exportável, sem publicar ou sincronizar automaticamente."
+    },
+    {
+      "id": "skill:insideout-royal-face-social:revise-grid",
+      "type": "skill",
+      "name": "revise-grid",
+      "plugin": "insideout-royal-face-social",
+      "canonicalPath": "plugins/insideout-royal-face-social/skills/revise-grid/SKILL.md",
+      "description": "Analisa e aplica ajustes autorizados ao grid Royal Face, preservando códigos e versões e conferindo efeitos em briefing, textos, imagens, ofertas e Stories vinculados."
+    },
+    {
+      "id": "skill:insideout-royal-face-social:run-cycle",
+      "type": "skill",
+      "name": "run-cycle",
+      "plugin": "insideout-royal-face-social",
+      "canonicalPath": "plugins/insideout-royal-face-social/skills/run-cycle/SKILL.md",
+      "description": "Conduz ou retoma o planejamento mensal e a revisão de conteúdo da Royal Face, do briefing às planilhas e ao HTML da cliente. Não atende influenciadores, roteiros ou outras marcas."
     }
   ],
   "adapters": [
@@ -337,6 +393,53 @@
       "status": "shared",
       "path": "plugins/insideout-mailing/skills/gerir-historico/SKILL.md",
       "sourcePath": "plugins/insideout-mailing/skills/gerir-historico"
+    },
+    {
+      "componentId": "mcp:insideout-royal-face-social:google-drive",
+      "harness": "codex",
+      "status": "native",
+      "path": "plugins/insideout-royal-face-social/.app.json"
+    },
+    {
+      "componentId": "mcp:insideout-royal-face-social:gmail",
+      "harness": "codex",
+      "status": "native",
+      "path": "plugins/insideout-royal-face-social/.app.json"
+    },
+    {
+      "componentId": "skill:insideout-royal-face-social:analyze-briefing",
+      "harness": "codex",
+      "status": "shared",
+      "path": "plugins/insideout-royal-face-social/skills/analyze-briefing/SKILL.md",
+      "sourcePath": "plugins/insideout-royal-face-social/skills/analyze-briefing"
+    },
+    {
+      "componentId": "skill:insideout-royal-face-social:generate-grid",
+      "harness": "codex",
+      "status": "shared",
+      "path": "plugins/insideout-royal-face-social/skills/generate-grid/SKILL.md",
+      "sourcePath": "plugins/insideout-royal-face-social/skills/generate-grid"
+    },
+    {
+      "componentId": "skill:insideout-royal-face-social:present-grid",
+      "harness": "codex",
+      "status": "shared",
+      "path": "plugins/insideout-royal-face-social/skills/present-grid/SKILL.md",
+      "sourcePath": "plugins/insideout-royal-face-social/skills/present-grid"
+    },
+    {
+      "componentId": "skill:insideout-royal-face-social:revise-grid",
+      "harness": "codex",
+      "status": "shared",
+      "path": "plugins/insideout-royal-face-social/skills/revise-grid/SKILL.md",
+      "sourcePath": "plugins/insideout-royal-face-social/skills/revise-grid"
+    },
+    {
+      "componentId": "skill:insideout-royal-face-social:run-cycle",
+      "harness": "codex",
+      "status": "shared",
+      "path": "plugins/insideout-royal-face-social/skills/run-cycle/SKILL.md",
+      "sourcePath": "plugins/insideout-royal-face-social/skills/run-cycle"
     }
   ],
   "gaps": [],
@@ -367,6 +470,12 @@
           "name": "insideout-governance",
           "sourceType": "local",
           "path": "plugins/insideout-governance",
+          "managed": true
+        },
+        {
+          "name": "insideout-royal-face-social",
+          "sourceType": "local",
+          "path": "plugins/insideout-royal-face-social",
           "managed": true
         },
         {

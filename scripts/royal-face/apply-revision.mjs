@@ -1,0 +1,2 @@
+import {args,read,writeNew,applyRevision} from './lib.mjs';
+try{const a=args();if(!a.input||!a.change||!a.output)throw Error('Use --input grid.json --change pedido.json --output nova-versao.json');const next=applyRevision(read(a.input),read(a.change));writeNew(a.output,next);console.log(JSON.stringify({version:next.version,posts:next.posts.length,output:a.output}));}catch(e){console.error(e.message);process.exitCode=1;}

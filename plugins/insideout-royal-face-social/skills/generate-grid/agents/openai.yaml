@@ -1,0 +1,6 @@
+interface:
+  display_name: "Grid Royal Face"
+  short_description: "Prepare feed completo e sugestões de Stories."
+  default_prompt: "Use $generate-grid para planejar o primeiro take da Royal Face."
+policy:
+  allow_implicit_invocation: true

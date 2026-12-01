@@ -1,7 +1,7 @@
 # Plugins InsideOut
 
-Catálogo oficial da InsideOut para social media, planejamento Hyundai, mailing,
-análise de mar aberto e governança dos plugins no Codex.
+Catálogo oficial da InsideOut para social media, planejamento Hyundai e Royal
+Face, mailing, análise de mar aberto e governança dos plugins no Codex.
 
 ## Instalação para o time
 
@@ -77,6 +77,27 @@ Veja o [protocolo de piloto Hyundai](docs/hyundai-pilot-test-protocol.md) e o
 Nenhuma referência publicada ou integração externa é considerada validada
 apenas por existir na documentação.
 
+## InsideOut Royal Face Social
+
+Versão candidata a piloto: 0.1.1. Identificador de instalação:
+`insideout-royal-face-social@insideout`. O fluxo cobre briefing, oito posts
+de feed por mês, sugestões de Stories, revisões e HTML privado com artes,
+legendas e feedback exportável.
+
+| Skill | Resultado |
+|---|---|
+| `run-cycle` | Inicia ou retoma o mês a partir do estado das planilhas. |
+| `analyze-briefing` | Consolida briefing, decisões e pendências para validação do time. |
+| `generate-grid` | Prepara o primeiro take completo e as sugestões de Stories. |
+| `revise-grid` | Aplica ajustes autorizados e preserva códigos e histórico de versões. |
+| `present-grid` | Monta a revisão interna ou o HTML da cliente e confere o feedback exportado. |
+
+O Google Drive é obrigatório. Gmail é opcional para e-mails indicados no
+briefing. O time fornece os links dos arquivos autorizados. Para trabalhar
+com snapshots, HTML e importação de feedback, disponibilize a cópia do
+repositório na mesma revisão do catálogo e Node.js 24.
+Veja o [guia de instalação e homologação Royal Face](docs/royal-face-pilot-test-protocol.md).
+
 ## InsideOut Mar Aberto
 
 Versão candidata: 0.6.0.
@@ -151,6 +172,7 @@ python plugins/insideout-social/references/_shared/scripts/validate_skills.py
 python plugins/insideout-mar-aberto/references/_shared/scripts/validate_skills.py
 python scripts/validate_hyundai_skills.py
 python scripts/validate_mailing_skills.py
+node tests/royal-face/run.mjs --out artifacts/royal-face-tests
 python -m unittest discover -s tests/hyundai -v
 ```
 
