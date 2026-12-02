@@ -1,0 +1,26 @@
+{
+  "name": "insideout-memoria-marcas",
+  "version": "0.1.0",
+  "description": "Consulta e registra o histórico de marcas atendidas pela Inside Out.",
+  "author": {
+    "name": "Inside Out"
+  },
+  "skills": "./skills/",
+  "apps": "./.app.json",
+  "interface": {
+    "displayName": "Inside Out | Memória de Marcas",
+    "shortDescription": "Consulte e registre o histórico de cada marca.",
+    "longDescription": "Recupere decisões, campanhas, eventos, aprendizados, aprovações e experiências com influenciadores. Registre novos fatos na memória da conta com contexto, data e fonte.",
+    "developerName": "Inside Out",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Quais aprendizados de um lançamento anterior devemos levar para a próxima campanha?",
+      "Qual é o histórico deste influenciador com a marca e quais resultados estão documentados?",
+      "Registre uma decisão na memória da marca a partir da minha frase e da fonte."
+    ]
+  }
+}
