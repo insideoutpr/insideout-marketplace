@@ -1,7 +1,8 @@
 # Plugins InsideOut
 
 Catálogo oficial da InsideOut para social media, planejamento Hyundai e Royal
-Face, mailing, análise de mar aberto e governança dos plugins no Codex.
+Face, mailing, análise de mar aberto, memória de marcas e governança dos plugins
+no Codex.
 
 ## Instalação para o time
 
@@ -14,12 +15,14 @@ codex plugin add insideout-social@insideout
 codex plugin add insideout-mar-aberto@insideout
 codex plugin add insideout-governance@insideout
 codex plugin add insideout-hyundai-social@insideout
+codex plugin add insideout-royal-face-social@insideout
 codex plugin add insideout-mailing@insideout
+codex plugin add insideout-memoria-marcas@insideout
 ```
 
 Se o catálogo já estiver cadastrado, siga o [guia de instalação e atualização](docs/instalacao-plugins.md)
-antes de repetir esses comandos. Ele cobre a troca das antigas branches de piloto
-para a `main`, que agora reúne os dois produtos novos.
+antes de repetir esses comandos. Ele cobre a troca das branches de piloto para
+a `main`.
 
 Para registrar ou priorizar fricções de
 qualquer produto, instale também `insideout-governance`. Depois, abra uma nova
@@ -79,7 +82,7 @@ apenas por existir na documentação.
 
 ## InsideOut Royal Face Social
 
-Versão candidata a piloto: 0.1.1. Identificador de instalação:
+Versão do piloto: 0.1.1. Identificador de instalação:
 `insideout-royal-face-social@insideout`. O fluxo cobre briefing, oito posts
 de feed por mês, sugestões de Stories, revisões e HTML privado com artes,
 legendas e feedback exportável.
@@ -214,3 +217,17 @@ do repositório. O Excel anterior permanece oficial durante o teste.
 Instalação pela `main` e critérios de teste no
 [protocolo do Mailing](docs/mailing-pilot-test-protocol.md).
 Validação local: python scripts/validate_mailing_skills.py.
+
+## Inside Out | Memória de Marcas
+
+Versão inicial: 0.1.0. Consulte decisões, campanhas, reuniões e resultados ou
+registre um fato na planilha nativa da conta. Cada pessoa conecta o Google Drive
+com a própria conta. A instalação não concede acesso às memórias nem às fontes.
+
+| Skill | Resultado |
+|---|---|
+| `consultar-memoria` | Recupera o histórico e indica a fonte, o contexto e o que ainda precisa de confirmação. |
+| `registrar-memoria` | Acrescenta fatos e correções à memória autorizada de cada conta. |
+
+Para consultar, diga o nome da marca e o tema. Para registrar, use uma frase e a
+fonte. Para começar uma conta, indique a pasta autorizada do Drive.

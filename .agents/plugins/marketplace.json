@@ -80,6 +80,19 @@
         "authentication": "ON_USE"
       },
       "category": "Productivity"
+    },
+    {
+      "name": "insideout-memoria-marcas",
+      "description": "Consulta e registra o histórico de marcas atendidas pela Inside Out.",
+      "source": {
+        "source": "local",
+        "path": "./plugins/insideout-memoria-marcas"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
     }
   ]
 }

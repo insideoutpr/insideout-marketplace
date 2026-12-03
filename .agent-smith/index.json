@@ -8,7 +8,7 @@
     "index": ".agent-smith/index.json",
     "skills": "plugins"
   },
-  "lastUpdated": "2026-12-01T00:00:00Z",
+  "lastUpdated": "2026-12-03T16:39:10Z",
   "components": [
     {
       "id": "mcp:insideout-hyundai-social:airtable",
@@ -182,6 +182,22 @@
       "name": "gerir-historico",
       "plugin": "insideout-mailing",
       "canonicalPath": "plugins/insideout-mailing/skills/gerir-historico/SKILL.md"
+    },
+    {
+      "id": "skill:insideout-memoria-marcas:consultar-memoria",
+      "type": "skill",
+      "name": "consultar-memoria",
+      "plugin": "insideout-memoria-marcas",
+      "canonicalPath": "plugins/insideout-memoria-marcas/skills/consultar-memoria/SKILL.md",
+      "description": "Recupera fatos e aprendizados com fontes, contexto e escopo."
+    },
+    {
+      "id": "skill:insideout-memoria-marcas:registrar-memoria",
+      "type": "skill",
+      "name": "registrar-memoria",
+      "plugin": "insideout-memoria-marcas",
+      "canonicalPath": "plugins/insideout-memoria-marcas/skills/registrar-memoria/SKILL.md",
+      "description": "Registra decisões e aprendizados na memória autorizada de cada conta."
     },
     {
       "id": "mcp:insideout-royal-face-social:google-drive",
@@ -395,6 +411,20 @@
       "sourcePath": "plugins/insideout-mailing/skills/gerir-historico"
     },
     {
+      "componentId": "skill:insideout-memoria-marcas:consultar-memoria",
+      "harness": "codex",
+      "status": "shared",
+      "path": "plugins/insideout-memoria-marcas/skills/consultar-memoria/SKILL.md",
+      "sourcePath": "plugins/insideout-memoria-marcas/skills/consultar-memoria"
+    },
+    {
+      "componentId": "skill:insideout-memoria-marcas:registrar-memoria",
+      "harness": "codex",
+      "status": "shared",
+      "path": "plugins/insideout-memoria-marcas/skills/registrar-memoria/SKILL.md",
+      "sourcePath": "plugins/insideout-memoria-marcas/skills/registrar-memoria"
+    },
+    {
       "componentId": "mcp:insideout-royal-face-social:google-drive",
       "harness": "codex",
       "status": "native",
@@ -482,6 +512,12 @@
           "name": "insideout-mailing",
           "sourceType": "local",
           "path": "plugins/insideout-mailing",
+          "managed": true
+        },
+        {
+          "name": "insideout-memoria-marcas",
+          "sourceType": "local",
+          "path": "plugins/insideout-memoria-marcas",
           "managed": true
         }
       ]
