@@ -1,0 +1,6 @@
+interface:
+  display_name: "Ciclo Royal Face"
+  short_description: "Conduza ou retome o mês da Royal Face."
+  default_prompt: "Use $run-cycle para retomar o mês da Royal Face."
+policy:
+  allow_implicit_invocation: true

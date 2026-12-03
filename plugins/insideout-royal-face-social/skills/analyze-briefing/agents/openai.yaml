@@ -1,0 +1,6 @@
+interface:
+  display_name: "Briefing Royal Face"
+  short_description: "Consolide prioridades e lacunas do mês."
+  default_prompt: "Use $analyze-briefing para consolidar este briefing da Royal Face."
+policy:
+  allow_implicit_invocation: true

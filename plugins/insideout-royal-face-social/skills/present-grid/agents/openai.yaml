@@ -1,0 +1,6 @@
+interface:
+  display_name: "Apresentação Royal Face"
+  short_description: "Gere revisão interna ou HTML para a cliente."
+  default_prompt: "Use $present-grid para preparar a revisão da Royal Face."
+policy:
+  allow_implicit_invocation: true

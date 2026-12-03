@@ -93,6 +93,11 @@ O catálogo local configurado pelo CLI não comprova instalação no ChatGPT pel
 navegador. Se testar por lá, confira separadamente a disponibilidade do plugin,
 das skills e da conexão nessa conversa.
 
+## Piloto Royal Face
+
+Para instalar e testar a versão candidata da Royal Face, siga o
+[protocolo específico do piloto](royal-face-pilot-test-protocol.md).
+
 ## Se houver bloqueio
 
 Erros como `Could not find home directory`, `failed to resolve CODEX_HOME` ou

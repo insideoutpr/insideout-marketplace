@@ -1,0 +1,2 @@
+import {args,read,writeNew,verifyFeedback} from './lib.mjs';
+try{const a=args();if(!a.input||!a.expected||!a.output)throw Error('Use --input feedback.json --expected manifesto.json --output revisao.json');const result=verifyFeedback(read(a.input),read(a.expected));writeNew(a.output,result);console.log(JSON.stringify({comments:result.comments.length,automaticChanges:false}));}catch(e){console.error(e.message);process.exitCode=1;}

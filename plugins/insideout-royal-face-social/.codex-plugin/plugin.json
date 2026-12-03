@@ -1,0 +1,28 @@
+{
+  "name": "insideout-royal-face-social",
+  "version": "0.1.1",
+  "description": "Planejamento e revisão mensal da Royal Face nas planilhas atuais, com oito posts de feed, sugestões de Stories e HTML com artes e legendas.",
+  "author": {
+    "name": "InsideOut"
+  },
+  "skills": "./skills/",
+  "apps": "./.app.json",
+  "interface": {
+    "displayName": "InsideOut Royal Face Social",
+    "shortDescription": "Grid Royal Face, Stories e revisão de cliente.",
+    "longDescription": "Consolida briefing e decisões, planeja oito posts de feed completos e sugestões complementares de Stories, mantém as planilhas atuais e gera HTML privado com artes, legendas e feedback exportável. Acompanha alterações de data, produto e oferta por versão. Sem influenciadores, roteiros ou publicação nas redes nesta versão.",
+    "developerName": "InsideOut",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "brandColor": "#465E68",
+    "defaultPrompt": [
+      "Vamos planejar o próximo mês da Royal Face.",
+      "Consolide o briefing Royal Face e prepare o primeiro take completo com sugestões de Stories.",
+      "Revise este retorno da cliente e confira os textos, as imagens e as ofertas afetados.",
+      "Prepare o HTML da Royal Face com as artes e as legendas da versão em revisão."
+    ]
+  }
+}
