@@ -1,12 +1,12 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "2.7",
   "plugin": "insideout-mailing",
   "headerRow": 1,
   "sheets": {
     "Contatos": [
       "ID contato",
       "Nome",
-      "Tipo",
+      "Categoria",
       "E-mail",
       "E-mails alternativos",
       "Telefone",
@@ -37,13 +37,7 @@
       "Pendências",
       "Revisado em",
       "Nota de revisão",
-      "Observações"
-    ],
-    "Vínculos": [
-      "ID vínculo",
-      "ID contato",
-      "Nome do contato",
-      "Categoria",
+      "Observações",
       "Organização",
       "Departamento",
       "Cargo",
@@ -55,10 +49,11 @@
       "Agência ou empresário",
       "Responsável",
       "Instagram agência",
-      "Situação",
-      "Origem",
-      "Revisão",
-      "Pendências"
+      "Situação do vínculo",
+      "Origem do vínculo",
+      "Revisão do vínculo",
+      "Pendências do vínculo",
+      "ID vínculo de origem"
     ],
     "Ações": [
       "ID ação",
@@ -66,10 +61,8 @@
       "Cliente",
       "Tipo",
       "Data",
-      "Responsável",
-      "Situação",
-      "Origem",
-      "Observações"
+      "Observações",
+      "Arquivo da ação"
     ],
     "Listas": [
       "ID lista",
@@ -97,7 +90,7 @@
       "Pendências",
       "Observações"
     ],
-    "Participações": [
+    "Histórico por contato": [
       "ID participação",
       "ID contato",
       "Nome do contato",
@@ -115,27 +108,249 @@
       "CEP do envio",
       "Origem",
       "Revisado em",
-      "Nota de revisão"
+      "Nota de revisão",
+      "Resultado observado",
+      "Avaliação",
+      "Justificativa da avaliação",
+      "Link da evidência",
+      "Data do resultado",
+      "Avaliado em",
+      "Conteúdo gerado",
+      "Link do conteúdo",
+      "Conteúdo verificado em"
     ],
     "Configuração": [
       "Grupo",
       "Campo",
       "Valor",
       "Descrição"
+    ],
+    "Influenciadores": [
+      "Nome",
+      "E-mail",
+      "E-mails alternativos",
+      "Telefone",
+      "Endereço completo (consulta)",
+      "Cidade",
+      "UF",
+      "CEP",
+      "Dia aniversário",
+      "Mês aniversário",
+      "Instagram",
+      "TikTok",
+      "YouTube",
+      "Site",
+      "Segmento",
+      "Cluster",
+      "Range de valores",
+      "Data da atualização dos valores",
+      "Agência ou empresário",
+      "Responsável",
+      "Instagram agência",
+      "Observações da área",
+      "Histórico de ações",
+      "Conteúdo de seeding",
+      "Endereço original",
+      "Situação na área",
+      "Sincronização",
+      "ID contato"
+    ],
+    "Imprensa": [
+      "Nome",
+      "E-mail",
+      "E-mails alternativos",
+      "Telefone",
+      "Endereço completo (consulta)",
+      "Cidade",
+      "UF",
+      "CEP",
+      "Dia aniversário",
+      "Mês aniversário",
+      "Instagram",
+      "Organização",
+      "Cargo",
+      "Editoria",
+      "Tipo de mídia",
+      "Observações da área",
+      "Histórico de ações",
+      "Endereço original",
+      "Situação na área",
+      "Sincronização",
+      "ID contato"
+    ],
+    "Insider": [
+      "Nome",
+      "E-mail",
+      "E-mails alternativos",
+      "Telefone",
+      "Endereço completo (consulta)",
+      "Cidade",
+      "UF",
+      "CEP",
+      "Dia aniversário",
+      "Mês aniversário",
+      "Departamento",
+      "Cargo",
+      "Observações da área",
+      "Endereço original",
+      "Situação na área",
+      "Sincronização",
+      "ID contato"
+    ],
+    "Ex-insider": [
+      "Nome",
+      "E-mail",
+      "Telefone",
+      "Endereço completo (consulta)",
+      "Cidade",
+      "UF",
+      "CEP",
+      "Dia aniversário",
+      "Mês aniversário",
+      "Cargo",
+      "Observações da área",
+      "Endereço original",
+      "Situação na área",
+      "Sincronização",
+      "ID contato"
+    ],
+    "Clientes": [
+      "Nome",
+      "Empresa",
+      "E-mail",
+      "E-mails alternativos",
+      "Telefone",
+      "Endereço completo (consulta)",
+      "Cidade",
+      "UF",
+      "CEP",
+      "Dia aniversário",
+      "Mês aniversário",
+      "Cargo",
+      "Observações da área",
+      "Endereço original",
+      "Situação na área",
+      "Sincronização",
+      "ID contato"
+    ],
+    "Ex-clientes": [
+      "Nome",
+      "Empresa",
+      "E-mail",
+      "Telefone",
+      "Endereço completo (consulta)",
+      "Cidade",
+      "UF",
+      "CEP",
+      "Dia aniversário",
+      "Mês aniversário",
+      "Cargo",
+      "Observações da área",
+      "Endereço original",
+      "Situação na área",
+      "Sincronização",
+      "ID contato"
+    ],
+    "Fornecedores": [
+      "Nome",
+      "E-mail",
+      "Telefone",
+      "Endereço completo (consulta)",
+      "Cidade",
+      "UF",
+      "CEP",
+      "Dia aniversário",
+      "Mês aniversário",
+      "Instagram",
+      "Segmento",
+      "Material",
+      "Observações da área",
+      "Endereço original",
+      "Situação na área",
+      "Sincronização",
+      "ID contato"
+    ],
+    "Parceiros": [
+      "Nome",
+      "E-mail",
+      "Telefone",
+      "Endereço completo (consulta)",
+      "Cidade",
+      "UF",
+      "CEP",
+      "Dia aniversário",
+      "Mês aniversário",
+      "Instagram",
+      "Segmento",
+      "Observações da área",
+      "Endereço original",
+      "Situação na área",
+      "Sincronização",
+      "ID contato"
+    ],
+    "_Perfis por área": [
+      "ID contato",
+      "Área",
+      "Organização",
+      "Departamento",
+      "Cargo",
+      "Segmento",
+      "Material",
+      "Cluster",
+      "Editoria",
+      "Tipo de mídia",
+      "Agência ou empresário",
+      "Responsável",
+      "Instagram agência",
+      "Situação do vínculo",
+      "Origem do vínculo",
+      "Revisão do vínculo",
+      "Pendências do vínculo",
+      "ID vínculo de origem",
+      "Range de valores",
+      "Atualização dos valores",
+      "Observações da área",
+      "Situação na área"
+    ],
+    "_Estado de sincronização": [
+      "Área",
+      "ID contato",
+      "Dados publicados"
+    ],
+    "Histórico de edições": [
+      "Data",
+      "Quem editou",
+      "Área",
+      "ID contato",
+      "Nome",
+      "Campo",
+      "Antes",
+      "Depois",
+      "Resultado"
+    ],
+    "Pendências de sincronização": [
+      "Data",
+      "Área",
+      "ID contato",
+      "Nome",
+      "Campo",
+      "Valor proposto",
+      "Valor atual",
+      "Motivo",
+      "Chave técnica"
+    ],
+    "Como usar": [
+      "Como usar o Mailing IO",
+      "Orientação"
     ]
   },
   "selections": {
-    "Contatos.Tipo": [
-      "Pessoa",
-      "Organização",
-      "A confirmar"
-    ],
     "Contatos.Revisão": [
       "Pendente",
       "Sem pendência detectada",
       "Confirmado"
     ],
-    "Vínculos.Categoria": [
+    "Contatos.Categoria": [
       "Insider",
       "Ex-insider",
       "Fornecedor",
@@ -145,12 +360,12 @@
       "Jornalista",
       "Influenciador"
     ],
-    "Vínculos.Situação": [
+    "Contatos.Situação do vínculo": [
       "Atual",
       "Anterior",
       "A confirmar"
     ],
-    "Vínculos.Revisão": [
+    "Contatos.Revisão do vínculo": [
       "Pendente",
       "Sem pendência detectada",
       "Confirmado"
@@ -159,12 +374,6 @@
       "Evento",
       "Seeding",
       "Outra"
-    ],
-    "Ações.Situação": [
-      "Rascunho",
-      "Em andamento",
-      "Concluída",
-      "Cancelada"
     ],
     "Listas.Situação": [
       "Rascunho",
@@ -177,31 +386,43 @@
       "Pendente",
       "Excluído"
     ],
-    "Participações.Convite": [
+    "Histórico por contato.Convite": [
       "Não informado",
       "Convidado",
       "Confirmado",
       "Recusado"
     ],
-    "Participações.Presença": [
+    "Histórico por contato.Presença": [
       "Não informada",
       "Presente",
       "Ausente"
     ],
-    "Participações.Envio": [
+    "Histórico por contato.Envio": [
       "Não informado",
       "Pendente",
       "Enviado",
       "Entregue",
       "Devolvido"
+    ],
+    "_Perfis por área.Situação na área": [
+      "Ativo",
+      "Arquivado"
+    ],
+    "Histórico por contato.Avaliação": [
+      "Positivo",
+      "Neutro",
+      "Negativo",
+      "Não avaliado"
+    ],
+    "Histórico por contato.Conteúdo gerado": [
+      "Sim",
+      "Não",
+      "Não verificado"
     ]
   },
   "keys": {
     "Contatos": [
       "ID contato"
-    ],
-    "Vínculos": [
-      "ID vínculo"
     ],
     "Ações": [
       "ID ação"
@@ -215,18 +436,20 @@
       "Versão",
       "ID contato"
     ],
-    "Participações": [
+    "Histórico por contato": [
       "ID contato",
       "ID ação"
+    ],
+    "_Perfis por área": [
+      "ID contato",
+      "Área"
+    ],
+    "_Estado de sincronização": [
+      "Área",
+      "ID contato"
     ]
   },
   "references": [
-    [
-      "Vínculos",
-      "ID contato",
-      "Contatos",
-      "ID contato"
-    ],
     [
       "Listas",
       "ID ação",
@@ -240,16 +463,573 @@
       "ID contato"
     ],
     [
-      "Participações",
+      "Histórico por contato",
       "ID contato",
       "Contatos",
       "ID contato"
     ],
     [
-      "Participações",
+      "Histórico por contato",
       "ID ação",
       "Ações",
       "ID ação"
+    ],
+    [
+      "_Perfis por área",
+      "ID contato",
+      "Contatos",
+      "ID contato"
     ]
-  ]
+  ],
+  "multiValueSelections": {
+    "Contatos.Categoria": {
+      "separator": ";",
+      "trim": true,
+      "unique": true,
+      "match": "exact-token"
+    }
+  },
+  "compatibility": {
+    "supportedVersions": [
+      "2.7",
+      "2.6",
+      "2.5",
+      "2.4",
+      "2.3",
+      "2.2",
+      "2.1",
+      "2.0",
+      "1.0"
+    ],
+    "legacySchemas": {
+      "2.0": "workbook-schema-v2.json",
+      "1.0": "workbook-schema-v1.json",
+      "2.1": "workbook-schema-v2.1.json",
+      "2.2": "workbook-schema-v2.2.json",
+      "2.3": "workbook-schema-v2.3.json",
+      "2.4": "workbook-schema-v2.4.json",
+      "2.5": "workbook-schema-v2.5.json",
+      "2.6": "workbook-schema-v2.6.json"
+    },
+    "automaticMigration": false
+  },
+  "headerRows": {
+    "Influenciadores": 3,
+    "Imprensa": 3,
+    "Insider": 3,
+    "Ex-insider": 3,
+    "Clientes": 3,
+    "Ex-clientes": 3,
+    "Fornecedores": 3,
+    "Parceiros": 3
+  },
+  "areaViews": {
+    "Influenciadores": {
+      "category": "Influenciador",
+      "fields": [
+        "Nome",
+        "E-mail",
+        "E-mails alternativos",
+        "Telefone",
+        "Endereço completo (consulta)",
+        "Cidade",
+        "UF",
+        "CEP",
+        "Dia aniversário",
+        "Mês aniversário",
+        "Instagram",
+        "TikTok",
+        "YouTube",
+        "Site",
+        "Segmento",
+        "Cluster",
+        "Range de valores",
+        "Data da atualização dos valores",
+        "Agência ou empresário",
+        "Responsável",
+        "Instagram agência",
+        "Observações da área",
+        "Histórico de ações",
+        "Conteúdo de seeding",
+        "Endereço original",
+        "Situação na área",
+        "Sincronização",
+        "ID contato"
+      ],
+      "readOnlyFields": [
+        "Endereço completo (consulta)",
+        "Sincronização",
+        "ID contato",
+        "Histórico de ações",
+        "Conteúdo de seeding"
+      ],
+      "hiddenFields": [
+        "Endereço original",
+        "Situação na área",
+        "Sincronização",
+        "ID contato"
+      ],
+      "visibleColumns": "A:X"
+    },
+    "Imprensa": {
+      "category": "Jornalista",
+      "fields": [
+        "Nome",
+        "E-mail",
+        "E-mails alternativos",
+        "Telefone",
+        "Endereço completo (consulta)",
+        "Cidade",
+        "UF",
+        "CEP",
+        "Dia aniversário",
+        "Mês aniversário",
+        "Instagram",
+        "Organização",
+        "Cargo",
+        "Editoria",
+        "Tipo de mídia",
+        "Observações da área",
+        "Histórico de ações",
+        "Endereço original",
+        "Situação na área",
+        "Sincronização",
+        "ID contato"
+      ],
+      "readOnlyFields": [
+        "Endereço completo (consulta)",
+        "Sincronização",
+        "ID contato",
+        "Histórico de ações"
+      ],
+      "hiddenFields": [
+        "Endereço original",
+        "Situação na área",
+        "Sincronização",
+        "ID contato"
+      ],
+      "visibleColumns": "A:Q"
+    },
+    "Insider": {
+      "category": "Insider",
+      "fields": [
+        "Nome",
+        "E-mail",
+        "E-mails alternativos",
+        "Telefone",
+        "Endereço completo (consulta)",
+        "Cidade",
+        "UF",
+        "CEP",
+        "Dia aniversário",
+        "Mês aniversário",
+        "Departamento",
+        "Cargo",
+        "Observações da área",
+        "Endereço original",
+        "Situação na área",
+        "Sincronização",
+        "ID contato"
+      ],
+      "readOnlyFields": [
+        "Endereço completo (consulta)",
+        "Sincronização",
+        "ID contato"
+      ],
+      "hiddenFields": [
+        "Endereço original",
+        "Situação na área",
+        "Sincronização",
+        "ID contato"
+      ],
+      "visibleColumns": "A:M"
+    },
+    "Ex-insider": {
+      "category": "Ex-insider",
+      "fields": [
+        "Nome",
+        "E-mail",
+        "Telefone",
+        "Endereço completo (consulta)",
+        "Cidade",
+        "UF",
+        "CEP",
+        "Dia aniversário",
+        "Mês aniversário",
+        "Cargo",
+        "Observações da área",
+        "Endereço original",
+        "Situação na área",
+        "Sincronização",
+        "ID contato"
+      ],
+      "readOnlyFields": [
+        "Endereço completo (consulta)",
+        "Sincronização",
+        "ID contato"
+      ],
+      "hiddenFields": [
+        "Endereço original",
+        "Situação na área",
+        "Sincronização",
+        "ID contato"
+      ],
+      "visibleColumns": "A:K"
+    },
+    "Clientes": {
+      "category": "Cliente",
+      "fields": [
+        "Nome",
+        "Empresa",
+        "E-mail",
+        "E-mails alternativos",
+        "Telefone",
+        "Endereço completo (consulta)",
+        "Cidade",
+        "UF",
+        "CEP",
+        "Dia aniversário",
+        "Mês aniversário",
+        "Cargo",
+        "Observações da área",
+        "Endereço original",
+        "Situação na área",
+        "Sincronização",
+        "ID contato"
+      ],
+      "readOnlyFields": [
+        "Endereço completo (consulta)",
+        "Sincronização",
+        "ID contato"
+      ],
+      "hiddenFields": [
+        "Endereço original",
+        "Situação na área",
+        "Sincronização",
+        "ID contato"
+      ],
+      "visibleColumns": "A:M"
+    },
+    "Ex-clientes": {
+      "category": "Ex-cliente",
+      "fields": [
+        "Nome",
+        "Empresa",
+        "E-mail",
+        "Telefone",
+        "Endereço completo (consulta)",
+        "Cidade",
+        "UF",
+        "CEP",
+        "Dia aniversário",
+        "Mês aniversário",
+        "Cargo",
+        "Observações da área",
+        "Endereço original",
+        "Situação na área",
+        "Sincronização",
+        "ID contato"
+      ],
+      "readOnlyFields": [
+        "Endereço completo (consulta)",
+        "Sincronização",
+        "ID contato"
+      ],
+      "hiddenFields": [
+        "Endereço original",
+        "Situação na área",
+        "Sincronização",
+        "ID contato"
+      ],
+      "visibleColumns": "A:L"
+    },
+    "Fornecedores": {
+      "category": "Fornecedor",
+      "fields": [
+        "Nome",
+        "E-mail",
+        "Telefone",
+        "Endereço completo (consulta)",
+        "Cidade",
+        "UF",
+        "CEP",
+        "Dia aniversário",
+        "Mês aniversário",
+        "Instagram",
+        "Segmento",
+        "Material",
+        "Observações da área",
+        "Endereço original",
+        "Situação na área",
+        "Sincronização",
+        "ID contato"
+      ],
+      "readOnlyFields": [
+        "Endereço completo (consulta)",
+        "Sincronização",
+        "ID contato"
+      ],
+      "hiddenFields": [
+        "Endereço original",
+        "Situação na área",
+        "Sincronização",
+        "ID contato"
+      ],
+      "visibleColumns": "A:M"
+    },
+    "Parceiros": {
+      "category": "Parceiro",
+      "fields": [
+        "Nome",
+        "E-mail",
+        "Telefone",
+        "Endereço completo (consulta)",
+        "Cidade",
+        "UF",
+        "CEP",
+        "Dia aniversário",
+        "Mês aniversário",
+        "Instagram",
+        "Segmento",
+        "Observações da área",
+        "Endereço original",
+        "Situação na área",
+        "Sincronização",
+        "ID contato"
+      ],
+      "readOnlyFields": [
+        "Endereço completo (consulta)",
+        "Sincronização",
+        "ID contato"
+      ],
+      "hiddenFields": [
+        "Endereço original",
+        "Situação na área",
+        "Sincronização",
+        "ID contato"
+      ],
+      "visibleColumns": "A:L"
+    }
+  },
+  "areaSharedFields": [
+    "Nome",
+    "E-mail",
+    "E-mails alternativos",
+    "Telefone",
+    "Telefones alternativos",
+    "Instagram",
+    "Cidade",
+    "UF",
+    "Dia aniversário",
+    "Mês aniversário",
+    "CEP",
+    "Endereço original"
+  ],
+  "writeOwners": {
+    "areaViews": "gerir-contatos via edição das abas; rotina vinculada propaga para a base",
+    "Contatos": "rotina de sincronização; Categoria pode ser administrada explicitamente pelo plugin",
+    "_Perfis por área": "rotina de sincronização",
+    "_Estado de sincronização": "rotina de sincronização",
+    "Listas": "legado preservado; sem novas escritas no contrato 2.7",
+    "Itens de lista": "legado preservado; sem novas escritas no contrato 2.7",
+    "externalActionLists": "montar-listas",
+    "Ações": "gerir-historico; inclui o link do arquivo externo",
+    "Histórico por contato": "gerir-historico; fatos aprovados por Contato + Ação"
+  },
+  "calculatedColumns": {
+    "Influenciadores": [
+      {
+        "column": "E",
+        "header": "Endereço completo (consulta)",
+        "headerRow": 3,
+        "editable": false,
+        "source": "Rotina vinculada por ID contato"
+      },
+      {
+        "column": "W",
+        "header": "Histórico de ações",
+        "headerRow": 3,
+        "editable": false,
+        "source": "Histórico por contato, por ID contato; rotina vinculada"
+      },
+      {
+        "column": "X",
+        "header": "Conteúdo de seeding",
+        "headerRow": 3,
+        "editable": false,
+        "source": "Histórico por contato: envio comprovado e Conteúdo gerado, por ID contato + ID ação"
+      }
+    ],
+    "Imprensa": [
+      {
+        "column": "E",
+        "header": "Endereço completo (consulta)",
+        "headerRow": 3,
+        "editable": false,
+        "source": "Rotina vinculada por ID contato"
+      },
+      {
+        "column": "Q",
+        "header": "Histórico de ações",
+        "headerRow": 3,
+        "editable": false,
+        "source": "Histórico por contato, por ID contato; rotina vinculada"
+      }
+    ],
+    "Insider": [
+      {
+        "column": "E",
+        "header": "Endereço completo (consulta)",
+        "headerRow": 3,
+        "editable": false,
+        "source": "Rotina vinculada por ID contato"
+      }
+    ],
+    "Ex-insider": [
+      {
+        "column": "D",
+        "header": "Endereço completo (consulta)",
+        "headerRow": 3,
+        "editable": false,
+        "source": "Rotina vinculada por ID contato"
+      }
+    ],
+    "Clientes": [
+      {
+        "column": "F",
+        "header": "Endereço completo (consulta)",
+        "headerRow": 3,
+        "editable": false,
+        "source": "Rotina vinculada por ID contato"
+      }
+    ],
+    "Ex-clientes": [
+      {
+        "column": "E",
+        "header": "Endereço completo (consulta)",
+        "headerRow": 3,
+        "editable": false,
+        "source": "Rotina vinculada por ID contato"
+      }
+    ],
+    "Fornecedores": [
+      {
+        "column": "D",
+        "header": "Endereço completo (consulta)",
+        "headerRow": 3,
+        "editable": false,
+        "source": "Rotina vinculada por ID contato"
+      }
+    ],
+    "Parceiros": [
+      {
+        "column": "D",
+        "header": "Endereço completo (consulta)",
+        "headerRow": 3,
+        "editable": false,
+        "source": "Rotina vinculada por ID contato"
+      }
+    ]
+  },
+  "areaHeaderAliases": {
+    "Empresa": "Organização",
+    "Empresa do cliente": "Organização",
+    "Data da atualização dos valores": "Atualização dos valores"
+  },
+  "areaLayoutPolicy": {
+    "resolveByHeader": true,
+    "headerRow": 3,
+    "firstDataRow": 4,
+    "required": [
+      "Nome",
+      "ID contato",
+      "Sincronização",
+      "Situação na área"
+    ],
+    "unknownHeader": "stop-before-write",
+    "removedField": "preserve-canonical-and-area-profile",
+    "duplicateCanonicalHeader": "stop-before-write"
+  },
+  "activeCentralSheets": [
+    "Contatos",
+    "Ações",
+    "Configuração"
+  ],
+  "legacyHiddenSheets": [
+    "Listas",
+    "Itens de lista"
+  ],
+  "listStorage": {
+    "mode": "external-per-action",
+    "fileLinkField": "Ações.Arquivo da ação",
+    "schema": "action-workbook-schema.json",
+    "centralSelectionWrites": false,
+    "automaticReturnImport": false,
+    "contactUpdatesOnImport": false
+  },
+  "historySummary": {
+    "field": "Histórico de ações",
+    "areas": [
+      "Influenciadores",
+      "Imprensa"
+    ],
+    "source": "Histórico por contato",
+    "key": "ID contato",
+    "readOnly": true,
+    "refresh": "existing-five-minute-sync-or-menu",
+    "defaultEvaluation": "Não avaliado",
+    "display": "action-names-only",
+    "participationEvidence": [
+      "Presença = Presente",
+      "Envio = Enviado ou Entregue"
+    ],
+    "emptyMessage": "Nenhuma participação registrada",
+    "noHistoryIsNotProofOfAbsence": true
+  },
+  "hiddenSupportSheets": [
+    "Histórico por contato"
+  ],
+  "seedingContentSummary": {
+    "field": "Conteúdo de seeding",
+    "areas": [
+      "Influenciadores"
+    ],
+    "readOnly": true,
+    "source": "Histórico por contato",
+    "key": [
+      "ID contato",
+      "ID ação"
+    ],
+    "default": "Não verificado",
+    "requireRecordedShipment": true,
+    "emptyMessage": "Sem seeding registrado"
+  },
+  "influencerQuoteReference": {
+    "fields": [
+      "Range de valores",
+      "Atualização dos valores"
+    ],
+    "canonical": "_Perfis por área",
+    "scope": "Influenciadores",
+    "dateMeaning": "data do orçamento de referência informada pela fonte",
+    "automaticDate": false,
+    "automaticAverage": false,
+    "context": "Informar moeda e escopo/formato comparável junto ao range; referência histórica, não preço garantido"
+  },
+  "contactRefreshPolicy": {
+    "excludeFromSixMonthRefresh": [
+      "Influenciadores"
+    ],
+    "influencerAddressConfirmation": "por seeding específico, antes do envio",
+    "automaticSchedule": false
+  },
+  "baseLayoutPolicy": {
+    "resolveByHeader": true,
+    "required": [
+      "ID contato",
+      "Nome",
+      "Categoria"
+    ],
+    "removedFields": "preserve manual exclusions; Tipo is optional in older layouts; do not recreate"
+  }
 }

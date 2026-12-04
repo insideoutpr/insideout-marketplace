@@ -46,9 +46,10 @@ disponível: confirme-a na sessão quando ela for necessária.
 ## InsideOut Mailing
 
 O plugin insideout-mailing contém três skills permanentes: gerir-contatos,
-montar-listas e gerir-historico. O estado vive no Google Sheets nativo com
-sete abas conforme o contrato distribuído. Migração e limpeza inicial são
-uma implantação única fora do plugin. Não versionar cadastros, endereços,
+montar-listas e gerir-historico. O estado vive no Google Sheets nativo, conforme
+a versão descoberta em Configuração. O contrato 2.7 usa cadastro por área,
+histórico central e arquivos de listas por ação. Migração e limpeza inicial
+são uma implantação única fora do plugin. Não versionar cadastros, endereços,
 documentos, relatórios privados ou scripts operacionais de transformação.
 Validação: python scripts/validate_mailing_skills.py.
 

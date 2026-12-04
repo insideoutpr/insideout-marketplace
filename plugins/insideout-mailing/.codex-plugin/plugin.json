@@ -1,7 +1,7 @@
 {
   "name": "insideout-mailing",
-  "version": "0.1.0",
-  "description": "Contatos, listas versionadas e histórico de ações no Google Sheets.",
+  "version": "0.9.2",
+  "description": "Mailing central e histórico, com listas de eventos e seedings em arquivos externos por ação.",
   "author": {
     "name": "InsideOut"
   },
@@ -9,7 +9,7 @@
   "interface": {
     "displayName": "InsideOut Mailing",
     "shortDescription": "Gerencie contatos, listas e histórico de ações.",
-    "longDescription": "Três skills para cadastros e qualidade, listas de mailing e seeding e histórico de ações. Estado operacional no Google Sheets; implantação inicial separada.",
+    "longDescription": "Três skills para cadastro por área, listas em arquivos Google Sheets separados por ação e histórico central de participações (contrato 2.7). Compatível com contratos anteriores; sem migração automática.",
     "developerName": "InsideOut",
     "category": "Productivity",
     "capabilities": [

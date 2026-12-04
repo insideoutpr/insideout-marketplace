@@ -35,7 +35,8 @@ conforme a fonte, sem inferência a partir de nomes, fotos ou perfis.
 ## Consolidação contínua
 
 Apresente as origens, evidências, conflitos e o registro sobrevivente antes de
-unir. Reatribua vínculos, itens e participações somente após auditar todas as
+unir. Preserve as categorias e relações profissionais na versão consolidada;
+no legado, reatribua os vínculos. Reatribua itens e participações após auditar todas as
 referências. Colisão em Lista + Versão + Contato ou Contato + Ação bloqueia a
 união até resolver os dois registros, sem apagar histórico.
 Lista fechada e endereço de envio conservam seus snapshots. Preserve o ID
