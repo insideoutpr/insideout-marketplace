@@ -11,36 +11,108 @@ export const publicContent=p=>({code:p.code,date:p.date,title:p.title,format:p.f
 export const contentHash=p=>hash(publicContent(p));
 export const publicHash=p=>hash({content:publicContent(p),assets:(p.assets||[]).map(a=>({sha256:a.sha256,mime:a.mime}))});
 export const stateHash=g=>hash(g);
-export const textOf=p=>[p.title,...(p.slides||[]).map(s=>[s.headline,s.support].filter(Boolean).join(' ')),p.caption].join('\n');
+const postTextFields = post => [
+  post.title,
+  ...(post.slides || []).flatMap(slide => [slide.headline, slide.support]),
+  post.caption
+];
+export const textOf = post => [
+  post.title,
+  ...(post.slides || []).map(slide => [slide.headline, slide.support].filter(Boolean).join(' ')),
+  post.caption
+].join('\n');
 const nonblank=s=>typeof s==='string'&&s.trim().length>0;
 const percentage = /\d+(?:[.,]\d+)?\s*%/gu;
-const normalizedPercentage = value => value.replace(/\s/gu, '').replace(',', '.');
+const escapePattern = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const hasUpToPrefix = (text, index) => /(?:^|[^\p{L}\p{N}_])até\s+$/iu.test(text.slice(0, index));
+const normalizeMention = value => value.normalize('NFKC').replace(/\s+/gu, ' ').trim();
+
+function normalizedPercentage(value) {
+  const [whole, fraction = ''] = value.replace(/\s*%$/u, '').split(/[.,]/u);
+  const decimal = fraction.replace(/0+$/u, '');
+  return `${whole.replace(/^0+(?=\d)/u, '')}${decimal ? `.${decimal}` : ''}%`;
+}
+
+function discountClauses(text) {
+  const clauses = [];
+  for (const sentence of text.split(/[;!?]|(?<!\d)\.|\.(?!\d)/u)) {
+    let [clause, ...parts] = sentence.split(/(\s+(?:e|enquanto)\s+|(?<!\d),|,(?!\d))/iu);
+    for (let i = 0; i < parts.length; i += 2) {
+      const connector = parts[i];
+      const next = parts[i + 1];
+      // Keep shared scopes together, as in “30% no combo A e no combo B”.
+      if (clause.search(percentage) !== -1 && next.search(percentage) !== -1) {
+        clauses.push(clause);
+        clause = next;
+      } else {
+        clause += connector + next;
+      }
+    }
+    clauses.push(clause);
+  }
+  return clauses;
+}
+
+function discountPercentages(text, globalQualifier = false) {
+  return discountClauses(text).flatMap(clause => [...clause.matchAll(percentage)].map(match => {
+    const value = normalizedPercentage(match[0]);
+    const qualified = hasUpToPrefix(clause, match.index);
+    const prefix = clause.slice(0, match.index);
+    const suffix = clause.slice(match.index + match[0].length);
+    const condition = `${qualified ? prefix.replace(/até\s+$/iu, '') : prefix}${value}${suffix}`;
+    return {value, maximum: globalQualifier || qualified, condition: normalizeMention(condition).toLowerCase()};
+  }));
+}
+
+function storyPostCodes(story) {
+  const dependentPosts = (story.dependencies || []).map(dependency => dependency.postCode);
+  return [...new Set([...(story.relatedPosts || []), ...dependentPosts])];
+}
+
+export function selectReviewStories(grid, {mode, codes = null}) {
+  if (mode !== 'client') return grid.stories;
+  return grid.stories.filter(story => story.clientVisible && (!codes || storyPostCodes(story).every(code => codes.includes(code))));
+}
+
+function containsPreviousTerm(text, previous, replacement) {
+  const normalizedText = normalizeMention(text);
+  const previousTerm = normalizeMention(previous);
+  const replacementTerm = nonblank(replacement) ? normalizeMention(replacement) : '';
+  if (!replacementTerm.toLowerCase().includes(previousTerm.toLowerCase())) {
+    return normalizedText.includes(previousTerm);
+  }
+  // Ignore a whole occurrence of the confirmed replacement, then check for the old term elsewhere.
+  const replacementPattern = new RegExp(`(?<![\\p{L}\\p{N}_])${escapePattern(replacementTerm)}(?![\\p{L}\\p{N}_])`, 'giu');
+  return normalizedText.replace(replacementPattern, ' ').includes(previousTerm);
+}
 
 function missingDiscountQualifier(post, linkedStories) {
-  const discount = post.offer.discountText.normalize('NFKC').replace(/^até\s+/iu, '').trim();
-  if (!discount) return false;
-
-  const offerPercentage = discount.match(percentage)?.[0];
-  const discountOccurrences = offerPercentage
-    ? percentage
-    : new RegExp(discount.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'giu');
+  const {discountText, qualifier} = post.offer;
+  const offerText = discountText.normalize('NFKC').trim();
+  const globalQualifier = nonblank(qualifier) && /^até$/iu.test(qualifier.normalize('NFKC').trim());
   const fields = [
-    post.title,
-    ...(post.slides || []).flatMap(slide => [slide.headline, slide.support]),
-    post.caption,
+    ...postTextFields(post),
     ...linkedStories.flatMap(story => [story.title, story.text, story.interaction])
-  ].filter(nonblank);
+  ].filter(nonblank).map(field => field.normalize('NFKC'));
 
-  return fields.some(field => {
-    const text = field.normalize('NFKC');
-    const matches = text.matchAll(discountOccurrences);
-    for (const match of matches) {
-      if (offerPercentage && normalizedPercentage(match[0]) !== normalizedPercentage(offerPercentage)) continue;
-      const prefix = text.slice(0, match.index);
-      if (!/(?:^|[^\p{L}\p{N}_])até\s+$/iu.test(prefix)) return true;
-    }
-    return false;
-  });
+  const amounts = discountPercentages(offerText, globalQualifier);
+  if (amounts.length) {
+    const maximums = amounts.filter(amount => amount.maximum);
+    if (!maximums.length) return false;
+    const maximumValues = new Set(maximums.map(amount => amount.value));
+    const maximumConditions = new Set(maximums.map(amount => amount.condition));
+    const fixedConditions = new Set(amounts.filter(amount => !amount.maximum).map(amount => amount.condition));
+
+    return fields.some(field => discountPercentages(field).some(amount => {
+      if (amount.maximum || !maximumValues.has(amount.value)) return false;
+      return !fixedConditions.has(amount.condition) || maximumConditions.has(amount.condition);
+    }));
+  }
+
+  const discount = offerText.replace(/^até\s+/iu, '');
+  if (!globalQualifier && discount === offerText) return false;
+  const discountOccurrences = new RegExp(escapePattern(discount), 'giu');
+  return fields.some(field => [...field.matchAll(discountOccurrences)].some(match => !hasUpToPrefix(field, match.index)));
 }
 
 function validDate(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return false;const d=new Date(s+'T12:00:00Z');return !Number.isNaN(+d)&&d.toISOString().slice(0,10)===s;}
@@ -53,6 +125,7 @@ const allCodes=[...g.posts,...g.stories].map(p=>p.code);
 if(allCodes.some(c=>!nonblank(c))||new Set(allCodes).size!==allCodes.length)issue('error','CODIGO',null,'Códigos devem ser preenchidos e únicos, inclusive Stories.');
 if(codes&&codes.some(c=>!g.posts.some(p=>p.code===c)))issue('error','SELECAO',null,'Seleção contém código ausente.');
 const selected=g.posts.filter(p=>!codes||codes.includes(p.code));
+const selectedStories = selectReviewStories(g, {mode, codes});
 for(const p of selected){
 if(!validDate(p.date)||!Number.isInteger(p.revision)||p.revision<1||!nonblank(p.batchMonth))issue('error','DATA_VERSAO',p.code,'Data, competência e revisão são obrigatórias.');
 if(!nonblank(p.title)||!['Estático','Carrossel'].includes(p.format)||!Array.isArray(p.slides)||p.slides.length<1)issue('error','POST',p.code,'Título, formato e telas precisam estar definidos.');
@@ -61,6 +134,7 @@ for(const s of p.slides||[])if(!nonblank(s.headline)||!nonblank(s.direction))iss
 if(!nonblank(p.caption)||!nonblank(p.rationale))issue('pending','TEXTO',p.code,'Legenda e justificativa precisam estar completas.');
 for(const pending of p.pending||[])issue('pending','PENDENCIA',p.code,String(pending));
 const ch=contentHash(p);
+const linkedStories = selectedStories.filter(story => storyPostCodes(story).includes(p.code));
 if(p.campaign?.startsOn&&p.campaign?.releaseOn){
 if(!validDate(p.campaign.startsOn)||!validDate(p.campaign.releaseOn))issue('error','DATA_CAMPANHA',p.code,'Datas de campanha inválidas.');
 else if(p.campaign.releaseOn>=p.campaign.startsOn&&(p.campaign.intent==='prelaunch'||/começa amanhã|em breve/i.test(textOf(p))))issue('pending','JANELA',p.code,'Revalidar teaser e chamadas relativas após a abertura.');
@@ -68,16 +142,21 @@ else if(p.campaign.releaseOn>=p.campaign.startsOn&&(p.campaign.intent==='prelaun
 if(p.offer){
 if(!p.offer.confirmed||!nonblank(p.offer.source)||!validDate(p.offer.validFrom)||!validDate(p.offer.validTo)||!nonblank(p.offer.scope))issue('pending','OFERTA',p.code,'Condição específica precisa de fonte, confirmação, vigência e abrangência.');
 else if(p.offer.validFrom>p.offer.validTo||p.date<p.offer.validFrom||p.date>p.offer.validTo)issue('pending','VIGENCIA',p.code,'Data proposta fora da vigência confirmada.');
-if (p.offer.qualifier === 'até' && nonblank(p.offer.discountText)) {
-  const linkedStories = g.stories.filter(story => story.relatedPosts?.includes(p.code));
-  if (missingDiscountQualifier(p, linkedStories)) {
-    issue('pending', 'QUALIFICADOR', p.code, 'Preservar “até” em cada ocorrência do desconto em título, arte, legenda e Stories vinculados.');
-  }
+if (nonblank(p.offer.discountText) && missingDiscountQualifier(p, linkedStories)) {
+  issue('pending', 'QUALIFICADOR', p.code, 'Preservar “até” em cada ocorrência do desconto em título, arte, legenda e Stories vinculados.');
 }
 }
 const last=p.history?.at(-1);
-if(last){const old=last.post||{};const changed=[old.offer?.priceText,old.offer?.discountText,old.product?.name].filter(t=>nonblank(t)&&![p.offer?.priceText,p.offer?.discountText,p.product?.name].includes(t));
-for(const oldTerm of changed){const current=[textOf(p),p.brief||'',...g.stories.filter(s=>(s.relatedPosts||[]).includes(p.code)).map(s=>s.text||'')].join('\n');if(current.includes(oldTerm))issue('pending','CONTEUDO_ANTIGO',p.code,'Há referência anterior ainda presente: '+oldTerm);}
+if (last) {
+  const old = last.post || {};
+  const previousTerms = [old.offer?.priceText, old.offer?.discountText, old.product?.name];
+  const currentTerms = [p.offer?.priceText, p.offer?.discountText, p.product?.name];
+  const currentTexts = [...postTextFields(p), p.brief, ...linkedStories.map(story => story.text)].filter(nonblank);
+  for (const [index, oldTerm] of previousTerms.entries()) {
+    if (nonblank(oldTerm) && !currentTerms.includes(oldTerm) && currentTexts.some(text => containsPreviousTerm(text, oldTerm, currentTerms[index]))) {
+      issue('pending', 'CONTEUDO_ANTIGO', p.code, 'Há referência anterior ainda presente: ' + oldTerm);
+    }
+  }
 }
 if(p.technicalReview?.required&&p.technicalReview?.verifiedContentHash!==ch)issue('pending','TECNICO',p.code,'Conferência técnica específica não corresponde ao conteúdo.');
 if(mode==='client'){
@@ -91,10 +170,11 @@ if(a.sample&&!g.simulation)issue('pending','SIMULACAO',p.code,'Imagem de teste n
 }
 }
 for(const s of g.stories){
-if((mode==='internal'||s.clientVisible)&&(!nonblank(s.code)||!nonblank(s.title)||!nonblank(s.text)))issue('pending','STORY',s.code,'Sugestão de Story incompleta.');
-if(mode==='internal'||s.clientVisible)for(const pending of s.pending||[])issue('pending','STORY_PENDENCIA',s.code,String(pending));
+const inReview = selectedStories.includes(s);
+if(inReview&&(!nonblank(s.code)||!nonblank(s.title)||!nonblank(s.text)))issue('pending','STORY',s.code,'Sugestão de Story incompleta.');
+if(inReview)for(const pending of s.pending||[])issue('pending','STORY_PENDENCIA',s.code,String(pending));
 for(const c of s.relatedPosts||[])if(!g.posts.some(p=>p.code===c))issue('error','STORY_VINCULO',s.code,'Story aponta para post ausente.');
-for(const dep of s.dependencies||[]){const p=g.posts.find(p=>p.code===dep.postCode);if(!p||contentHash(p)!==dep.contentHash)issue(mode==='client'&&!s.clientVisible?'warning':'pending','STORY_DESATUALIZADO',s.code,'Rever sugestão relacionada ao post alterado.');}
+for(const dep of s.dependencies||[]){const p=g.posts.find(p=>p.code===dep.postCode);if(!p||contentHash(p)!==dep.contentHash)issue(inReview?'pending':'warning','STORY_DESATUALIZADO',s.code,'Rever sugestão relacionada ao post alterado.');}
 }
 return issues;
 }
@@ -128,9 +208,16 @@ changed=true;
 }
 for(const edit of change.stories){
 const s=next.stories.find(x=>x.code===edit.code);if(!s)throw Error('Story ausente.');
-for(const k of Object.keys(edit.set||{}))if(!storyFields.has(k))throw Error('Campo não autorizado: '+k);
-Object.assign(s,copy(edit.set));
-s.dependencies=(s.relatedPosts||[]).map(code=>{const p=next.posts.find(x=>x.code===code);if(!p)throw Error('Post relacionado ausente.');return{postCode:code,contentHash:contentHash(p)};});changed=true;
+const updates = edit.set || {};
+for(const k of Object.keys(updates))if(!storyFields.has(k))throw Error('Campo não autorizado: '+k);
+Object.assign(s, copy(updates));
+const relatedCodes = Object.hasOwn(updates, 'relatedPosts') ? s.relatedPosts || [] : storyPostCodes(s);
+s.dependencies = relatedCodes.map(code => {
+  const post = next.posts.find(candidate => candidate.code === code);
+  if (!post) throw Error('Post relacionado ausente.');
+  return {postCode: code, contentHash: contentHash(post)};
+});
+changed = true;
 }
 if(changed)next.version++;
 next.events=[...(next.events||[]),{id:change.id,digest,source:change.source,version:next.version}];

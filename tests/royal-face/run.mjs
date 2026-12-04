@@ -116,6 +116,225 @@ for (const [surface, removeQualifier] of [
   });
 }
 
+check('Recusa repetir o desconto sem “até” quando a oferta já traz o qualificador no texto', () => {
+  const invalid = copy(offerGrid);
+  const post = invalid.posts[0];
+  delete post.offer.qualifier;
+  post.caption = 'Aproveite 50% de desconto.';
+  stamp(post);
+
+  assert.equal(missingQualifier(invalid), true);
+  assert.throws(() => renderReview(invalid, {mode: 'client', assetRoot: out}), /QUALIFICADOR/);
+});
+
+check('“Até” usado só para indicar o prazo não qualifica o desconto', () => {
+  const fixedDiscount = copy(offerGrid);
+  const post = fixedDiscount.posts[0];
+  delete post.offer.qualifier;
+  post.offer.discountText = '50% de desconto até 31/10';
+  post.caption = 'Aproveite 50% de desconto.';
+  stamp(post);
+
+  assert.equal(missingQualifier(fixedDiscount), false);
+  assert.doesNotThrow(() => renderReview(fixedDiscount, {mode: 'client', assetRoot: out}));
+});
+
+check('Confere todos os percentuais qualificados em uma oferta', () => {
+  const multiple = copy(offerGrid);
+  multiple.stories = [];
+  const post = multiple.posts[0];
+  post.title = 'Condições dos combos';
+  post.slides[0].headline = 'Consulte a unidade';
+  post.offer.discountText = 'Até 30% no combo A e até 45% no combo B';
+  post.caption = 'Até 30% no combo A e 45% no combo B.';
+  stamp(post);
+
+  assert.throws(() => renderReview(multiple, {mode: 'client', assetRoot: out}), /QUALIFICADOR/);
+  delete post.offer.qualifier;
+  post.offer.discountText = '30% no combo A e até 45% no combo B';
+  post.caption = '30% no combo A e 45% no combo B.';
+  stamp(post);
+  assert.throws(() => renderReview(multiple, {mode: 'client', assetRoot: out}), /QUALIFICADOR/);
+
+  post.caption = '30% no combo A e até 45% no combo B.';
+  stamp(post);
+  assert.doesNotThrow(() => renderReview(multiple, {mode: 'client', assetRoot: out}));
+
+  post.offer.qualifier = 'até';
+  post.offer.discountText = '30% no combo A e 45% no combo B';
+  stamp(post);
+  assert.throws(() => renderReview(multiple, {mode: 'client', assetRoot: out}), /QUALIFICADOR/);
+});
+
+check('Mantém o qualificador quando o mesmo percentual muda de notação', () => {
+  const grid = copy(offerGrid);
+  const post = grid.posts[0];
+  grid.stories = [];
+  delete post.offer.qualifier;
+  post.offer.discountText = 'Até 30% no combo A e até 45% no combo B';
+  const review = () => renderReview(grid, {mode: 'client', assetRoot: out});
+
+  for (const rate of ['45,0%', '45.00 %', '045,000%']) {
+    post.caption = `Até 30% no combo A e ${rate} no combo B.`;
+    stamp(post);
+    assert.throws(review, /QUALIFICADOR/, rate);
+
+    post.caption = `Até 30% no combo A e até ${rate} no combo B.`;
+    stamp(post);
+    assert.doesNotThrow(review, rate);
+  }
+});
+
+check('Distingue desconto fixo e máximo com o mesmo percentual por condição', () => {
+  const grid = copy(offerGrid);
+  const post = grid.posts[0];
+  grid.stories = [];
+  delete post.offer.qualifier;
+  post.offer.discountText = '30% fixos no combo A e até 30% no combo B';
+  const review = () => renderReview(grid, {mode: 'client', assetRoot: out});
+
+  for (const caption of [
+    '30% fixos no combo A e até 30% no combo B.',
+    '30% fixos no combo A, até 30% no combo B.',
+    'Até 30% no combo B; 30,0% fixos no combo A.',
+    '30% fixos no combo A.'
+  ]) {
+    post.caption = caption;
+    stamp(post);
+    assert.doesNotThrow(review, caption);
+  }
+
+  for (const caption of [
+    '30% fixos no combo A e 30,0% no combo B.',
+    '30% fixos no combo B.',
+    '30% fixos no combo A e no combo B.',
+    '30% fixos no combo A, no combo B.',
+    'Aproveite 30% de desconto.'
+  ]) {
+    post.caption = caption;
+    stamp(post);
+    assert.throws(review, /QUALIFICADOR/, caption);
+  }
+});
+
+check('A revisão parcial só traz Stories visíveis da seleção ou independentes', () => {
+  const partial = copy(offerGrid);
+  const [offer, other] = partial.posts;
+  const linkedStory = partial.stories[0];
+  linkedStory.text = 'Aproveite 50% de desconto.';
+  partial.stories.push(
+    {code: 'RF-STORY-02', title: 'Story de dois posts', text: 'Sugestão vinculada a duas peças.', relatedPosts: [offer.code, other.code], clientVisible: true},
+    {code: 'RF-STORY-03', title: 'Story independente', text: 'Sugestão independente.', clientVisible: true},
+    {code: 'RF-STORY-04', title: 'Story interno', text: 'Sugestão interna.', clientVisible: false},
+  );
+
+  const html = renderReview(partial, {mode: 'client', codes: [other.code], assetRoot: out}).html;
+  assert(!html.includes(linkedStory.text));
+  assert(!html.includes('Story de dois posts'));
+  assert(html.includes('Story independente'));
+  assert(!html.includes('Story interno'));
+  assert.throws(() => renderReview(partial, {mode: 'client', codes: [offer.code], assetRoot: out}), /QUALIFICADOR/);
+
+  linkedStory.text = 'Aproveite até 50% de desconto.';
+  const mixedStory = partial.stories[1];
+  mixedStory.text = 'Peça 50% de desconto.';
+  const offerOnly = renderReview(partial, {mode: 'client', codes: [offer.code], assetRoot: out}).html;
+  assert(offerOnly.includes(linkedStory.text));
+  assert(!offerOnly.includes(mixedStory.text));
+  assert.throws(() => renderReview(partial, {mode: 'client', codes: [offer.code, other.code], assetRoot: out}), /QUALIFICADOR/);
+
+  mixedStory.text = 'Peça até 50% de desconto.';
+  const validHtml = renderReview(partial, {mode: 'client', codes: [offer.code, other.code], assetRoot: out}).html;
+  assert(validHtml.includes(linkedStory.text));
+  assert(validHtml.includes('Story de dois posts'));
+});
+
+check('Um vínculo só em dependencies delimita o recorte e a validação do Story', () => {
+  const partial = copy(offerGrid);
+  const [offer, other] = partial.posts;
+  const story = partial.stories[0];
+  story.relatedPosts = [];
+  story.dependencies = [{postCode: offer.code, contentHash: contentHash(offer)}];
+  story.text = 'Aproveite 50% de desconto.';
+
+  const html = renderReview(partial, {mode: 'client', codes: [other.code], assetRoot: out}).html;
+  assert(!html.includes(story.text));
+  assert.throws(() => renderReview(partial, {mode: 'client', codes: [offer.code], assetRoot: out}), /QUALIFICADOR/);
+
+  const corrected = applyRevision(partial, request(partial, offer, {}, {text: 'Aproveite até 50% de desconto.'}));
+  assert.deepEqual(corrected.stories[0].dependencies, story.dependencies);
+  const correctedHtml = renderReview(corrected, {mode: 'client', codes: [offer.code], assetRoot: out}).html;
+  assert(correctedHtml.includes(corrected.stories[0].text));
+
+  const detached = applyRevision(partial, request(partial, offer, {}, {relatedPosts: [], text: 'Sugestão independente.'}));
+  assert.deepEqual(detached.stories[0].dependencies, []);
+
+  const splitLinks = copy(corrected);
+  splitLinks.stories[0].relatedPosts = [other.code];
+  const review = codes => renderReview(splitLinks, {mode: 'client', codes, assetRoot: out}).html;
+  assert(!review([offer.code]).includes(story.title));
+  assert(!review([other.code]).includes(story.title));
+  assert(review([offer.code, other.code]).includes(story.title));
+});
+
+check('Troca de variante aceita o novo nome completo e ainda sinaliza o anterior isolado', () => {
+  const original = grid();
+  const post = original.posts[0];
+  post.product = {name: 'Produto Controle', source: 'Fonte sintética'};
+  post.caption = 'Produto Controle.';
+  const revised = applyRevision(original, request(original, post, {
+    product: {name: 'Produto Controle Plus', source: 'Fonte sintética'},
+    caption: 'Conheça o Produto Controle Plus.',
+  }));
+  const hasOldContent = grid => validateGrid(grid).some(issue => issue.post === post.code && issue.code === 'CONTEUDO_ANTIGO');
+
+  assert.equal(hasOldContent(revised), false);
+  revised.posts[0].caption += ' Oferta anterior para Produto Controle.';
+  assert.equal(hasOldContent(revised), true);
+});
+
+check('A variante pode quebrar linha no mesmo texto sem mascarar menções em outro campo', () => {
+  const original = grid();
+  const post = original.posts[0];
+  post.product = {name: 'Produto Controle', source: 'Fonte sintética'};
+  const revised = applyRevision(original, request(original, post, {
+    product: {name: 'Produto Controle Plus', source: 'Fonte sintética'},
+    caption: 'Conheça o Produto Controle\nPlus.',
+  }));
+  const hasOldContent = grid => validateGrid(grid).some(issue => issue.post === post.code && issue.code === 'CONTEUDO_ANTIGO');
+
+  assert.equal(hasOldContent(revised), false);
+  revised.posts[0].caption = 'Conheça o Produto Controle\u00a0Plus.';
+  assert.equal(hasOldContent(revised), false);
+
+  revised.posts[0].title = 'Produto Controle';
+  revised.posts[0].slides[0].headline = 'Plus';
+  assert.equal(hasOldContent(revised), true);
+});
+
+check('Valida título e apoio da mesma tela como campos independentes', () => {
+  const original = grid();
+  const post = original.posts[0];
+  post.product = {name: 'Produto Controle', source: 'Fonte sintética'};
+  const revised = applyRevision(original, request(original, post, {
+    product: {name: 'Produto Controle Plus', source: 'Fonte sintética'},
+    caption: 'Conheça o Produto Controle Plus.',
+  }));
+  const slide = revised.posts[0].slides[0];
+  const hasOldContent = () => validateGrid(revised).some(issue => issue.post === post.code && issue.code === 'CONTEUDO_ANTIGO');
+
+  slide.headline = 'Produto Controle';
+  slide.support = 'Plus de vantagens para o combo';
+  assert.equal(hasOldContent(), true);
+
+  slide.headline = 'Conheça o Produto Controle\nPlus';
+  slide.support = 'Confira as condições';
+  assert.equal(hasOldContent(), false);
+
+  slide.support = 'O Produto Controle faz parte do combo';
+  assert.equal(hasOldContent(), true);
+});
+
 check('Não permite nova oferta fora da vigência',()=>{const g=grid();g.posts[0].offer={confirmed:true,source:'Teste',priceText:'R$ 960',validFrom:'2026-11-01',validTo:'2026-11-30',scope:'Teste'};assert(validateGrid(g).some(i=>i.code==='VIGENCIA'));});
 check('Seleção parcial explícita não bloqueia por pendência de outro post',()=>{const g=grid();g.posts[7].pending=['Oferta a confirmar'];assert.doesNotThrow(()=>renderReview(g,{mode:'client',codes:[g.posts[0].code],assetRoot:out}));assert.throws(()=>renderReview(g,{mode:'client',assetRoot:out}));});
 check('Não usa amostra como peça real',()=>{const g=grid();g.simulation=false;assert.throws(()=>renderReview(g,{mode:'client',assetRoot:out}));});

@@ -13,9 +13,11 @@ Cabeçalho com Royal Face, mês e versão. Posts da seleção explícita em orde
 cronológica: data, formato, título, carrossel com artes reais navegáveis e legenda
 da mesma revisão. Sem fontes privadas, justificativas, briefing ou notas internas.
 Não exigir que a cliente aprove antes de ver; exigir conferência interna.
-Mostrar só sugestões de Stories selecionadas com `clientVisible: true`,
-como sugestões para desenvolver, nunca como peças produzidas.
-Lote parcial precisa de escolha do time, não exclusão automática.
+Mostrar sugestões de Stories como material para desenvolver, com
+`clientVisible: true`. Quando o time escolher um lote parcial, inclua Stories
+vinculados apenas se todos os posts indicados em `relatedPosts` e `dependencies`
+estiverem na seleção. Stories independentes entram quando marcados para a cliente.
+Valide as ofertas no mesmo recorte mostrado no HTML.
 
 ## Feedback local
 O HTML cliente usa manifesto com marca, mês, versão, códigos estáveis e
