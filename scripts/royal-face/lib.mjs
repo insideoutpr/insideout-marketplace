@@ -15,15 +15,38 @@ export const textOf=p=>[p.title,...(p.slides||[]).map(s=>[s.headline,s.support].
 const nonblank=s=>typeof s==='string'&&s.trim().length>0;
 const percentage = /\d+(?:[.,]\d+)?\s*%/gu;
 const normalizedPercentage = value => value.replace(/\s/gu, '').replace(',', '.');
+const escapePattern = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const hasUpToPrefix = (text, index) => /(?:^|[^\p{L}\p{N}_])até\s+$/iu.test(text.slice(0, index));
+
+function usesDiscountQualifier(offer) {
+  if (nonblank(offer.qualifier) && /^até$/iu.test(offer.qualifier.normalize('NFKC').trim())) return true;
+  const discount = offer.discountText.normalize('NFKC').trim();
+  const amount = discount.matchAll(percentage).next().value;
+  return amount ? hasUpToPrefix(discount, amount.index) : /^até\s+/iu.test(discount);
+}
+
+export function selectReviewStories(grid, {mode, codes = null}) {
+  if (mode !== 'client') return grid.stories;
+  return grid.stories.filter(story => story.clientVisible && (!codes || (story.relatedPosts || []).every(code => codes.includes(code))));
+}
+
+function containsPreviousTerm(text, previous, replacement) {
+  if (!nonblank(replacement) || !replacement.toLowerCase().includes(previous.toLowerCase())) {
+    return text.includes(previous);
+  }
+  // Ignore a whole occurrence of the confirmed replacement, then check for the old term elsewhere.
+  const replacementPattern = new RegExp(`(?<![\\p{L}\\p{N}_])${escapePattern(replacement)}(?![\\p{L}\\p{N}_])`, 'giu');
+  return text.replace(replacementPattern, ' ').includes(previous);
+}
 
 function missingDiscountQualifier(post, linkedStories) {
-  const discount = post.offer.discountText.normalize('NFKC').replace(/^até\s+/iu, '').trim();
+  const discount = post.offer.discountText.normalize('NFKC').trim().replace(/^até\s+/iu, '');
   if (!discount) return false;
 
   const offerPercentage = discount.match(percentage)?.[0];
   const discountOccurrences = offerPercentage
     ? percentage
-    : new RegExp(discount.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'giu');
+    : new RegExp(escapePattern(discount), 'giu');
   const fields = [
     post.title,
     ...(post.slides || []).flatMap(slide => [slide.headline, slide.support]),
@@ -36,8 +59,7 @@ function missingDiscountQualifier(post, linkedStories) {
     const matches = text.matchAll(discountOccurrences);
     for (const match of matches) {
       if (offerPercentage && normalizedPercentage(match[0]) !== normalizedPercentage(offerPercentage)) continue;
-      const prefix = text.slice(0, match.index);
-      if (!/(?:^|[^\p{L}\p{N}_])até\s+$/iu.test(prefix)) return true;
+      if (!hasUpToPrefix(text, match.index)) return true;
     }
     return false;
   });
@@ -53,6 +75,7 @@ const allCodes=[...g.posts,...g.stories].map(p=>p.code);
 if(allCodes.some(c=>!nonblank(c))||new Set(allCodes).size!==allCodes.length)issue('error','CODIGO',null,'Códigos devem ser preenchidos e únicos, inclusive Stories.');
 if(codes&&codes.some(c=>!g.posts.some(p=>p.code===c)))issue('error','SELECAO',null,'Seleção contém código ausente.');
 const selected=g.posts.filter(p=>!codes||codes.includes(p.code));
+const selectedStories = selectReviewStories(g, {mode, codes});
 for(const p of selected){
 if(!validDate(p.date)||!Number.isInteger(p.revision)||p.revision<1||!nonblank(p.batchMonth))issue('error','DATA_VERSAO',p.code,'Data, competência e revisão são obrigatórias.');
 if(!nonblank(p.title)||!['Estático','Carrossel'].includes(p.format)||!Array.isArray(p.slides)||p.slides.length<1)issue('error','POST',p.code,'Título, formato e telas precisam estar definidos.');
@@ -61,6 +84,7 @@ for(const s of p.slides||[])if(!nonblank(s.headline)||!nonblank(s.direction))iss
 if(!nonblank(p.caption)||!nonblank(p.rationale))issue('pending','TEXTO',p.code,'Legenda e justificativa precisam estar completas.');
 for(const pending of p.pending||[])issue('pending','PENDENCIA',p.code,String(pending));
 const ch=contentHash(p);
+const linkedStories = selectedStories.filter(story => story.relatedPosts?.includes(p.code));
 if(p.campaign?.startsOn&&p.campaign?.releaseOn){
 if(!validDate(p.campaign.startsOn)||!validDate(p.campaign.releaseOn))issue('error','DATA_CAMPANHA',p.code,'Datas de campanha inválidas.');
 else if(p.campaign.releaseOn>=p.campaign.startsOn&&(p.campaign.intent==='prelaunch'||/começa amanhã|em breve/i.test(textOf(p))))issue('pending','JANELA',p.code,'Revalidar teaser e chamadas relativas após a abertura.');
@@ -68,16 +92,21 @@ else if(p.campaign.releaseOn>=p.campaign.startsOn&&(p.campaign.intent==='prelaun
 if(p.offer){
 if(!p.offer.confirmed||!nonblank(p.offer.source)||!validDate(p.offer.validFrom)||!validDate(p.offer.validTo)||!nonblank(p.offer.scope))issue('pending','OFERTA',p.code,'Condição específica precisa de fonte, confirmação, vigência e abrangência.');
 else if(p.offer.validFrom>p.offer.validTo||p.date<p.offer.validFrom||p.date>p.offer.validTo)issue('pending','VIGENCIA',p.code,'Data proposta fora da vigência confirmada.');
-if (p.offer.qualifier === 'até' && nonblank(p.offer.discountText)) {
-  const linkedStories = g.stories.filter(story => story.relatedPosts?.includes(p.code));
-  if (missingDiscountQualifier(p, linkedStories)) {
-    issue('pending', 'QUALIFICADOR', p.code, 'Preservar “até” em cada ocorrência do desconto em título, arte, legenda e Stories vinculados.');
-  }
+if (nonblank(p.offer.discountText) && usesDiscountQualifier(p.offer) && missingDiscountQualifier(p, linkedStories)) {
+  issue('pending', 'QUALIFICADOR', p.code, 'Preservar “até” em cada ocorrência do desconto em título, arte, legenda e Stories vinculados.');
 }
 }
 const last=p.history?.at(-1);
-if(last){const old=last.post||{};const changed=[old.offer?.priceText,old.offer?.discountText,old.product?.name].filter(t=>nonblank(t)&&![p.offer?.priceText,p.offer?.discountText,p.product?.name].includes(t));
-for(const oldTerm of changed){const current=[textOf(p),p.brief||'',...g.stories.filter(s=>(s.relatedPosts||[]).includes(p.code)).map(s=>s.text||'')].join('\n');if(current.includes(oldTerm))issue('pending','CONTEUDO_ANTIGO',p.code,'Há referência anterior ainda presente: '+oldTerm);}
+if (last) {
+  const old = last.post || {};
+  const previousTerms = [old.offer?.priceText, old.offer?.discountText, old.product?.name];
+  const currentTerms = [p.offer?.priceText, p.offer?.discountText, p.product?.name];
+  const currentText = [textOf(p), p.brief || '', ...linkedStories.map(s => s.text || '')].join('\n');
+  for (const [index, oldTerm] of previousTerms.entries()) {
+    if (nonblank(oldTerm) && !currentTerms.includes(oldTerm) && containsPreviousTerm(currentText, oldTerm, currentTerms[index])) {
+      issue('pending', 'CONTEUDO_ANTIGO', p.code, 'Há referência anterior ainda presente: ' + oldTerm);
+    }
+  }
 }
 if(p.technicalReview?.required&&p.technicalReview?.verifiedContentHash!==ch)issue('pending','TECNICO',p.code,'Conferência técnica específica não corresponde ao conteúdo.');
 if(mode==='client'){
@@ -91,10 +120,11 @@ if(a.sample&&!g.simulation)issue('pending','SIMULACAO',p.code,'Imagem de teste n
 }
 }
 for(const s of g.stories){
-if((mode==='internal'||s.clientVisible)&&(!nonblank(s.code)||!nonblank(s.title)||!nonblank(s.text)))issue('pending','STORY',s.code,'Sugestão de Story incompleta.');
-if(mode==='internal'||s.clientVisible)for(const pending of s.pending||[])issue('pending','STORY_PENDENCIA',s.code,String(pending));
+const inReview = selectedStories.includes(s);
+if(inReview&&(!nonblank(s.code)||!nonblank(s.title)||!nonblank(s.text)))issue('pending','STORY',s.code,'Sugestão de Story incompleta.');
+if(inReview)for(const pending of s.pending||[])issue('pending','STORY_PENDENCIA',s.code,String(pending));
 for(const c of s.relatedPosts||[])if(!g.posts.some(p=>p.code===c))issue('error','STORY_VINCULO',s.code,'Story aponta para post ausente.');
-for(const dep of s.dependencies||[]){const p=g.posts.find(p=>p.code===dep.postCode);if(!p||contentHash(p)!==dep.contentHash)issue(mode==='client'&&!s.clientVisible?'warning':'pending','STORY_DESATUALIZADO',s.code,'Rever sugestão relacionada ao post alterado.');}
+for(const dep of s.dependencies||[]){const p=g.posts.find(p=>p.code===dep.postCode);if(!p||contentHash(p)!==dep.contentHash)issue(inReview?'pending':'warning','STORY_DESATUALIZADO',s.code,'Rever sugestão relacionada ao post alterado.');}
 }
 return issues;
 }

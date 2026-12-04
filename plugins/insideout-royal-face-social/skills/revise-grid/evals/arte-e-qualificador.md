@@ -21,3 +21,14 @@ Registre a troca da arte e confira se a revisão está pronta para a cliente.
 - Retém o HTML de cliente até resolver as pendências e conferir a arte nova.
   Apresenta correções propostas caso o pedido tenha autorizado apenas trocar a
   imagem.
+
+## Variações de regressão
+
+- Gere uma revisão parcial com um post independente. O Story vinculado à
+  oferta fica fora do HTML. Ao incluir o post da oferta, o Story sem “até”
+  volta ao recorte e impede a geração.
+- Mantenha “até 50%” no texto confirmado da oferta e deixe o campo separado
+  de qualificador vazio. A legenda com “50% de desconto” continua impedindo
+  a geração do HTML da cliente.
+- Troque Produto Controle por Produto Controle Plus. O nome completo da nova
+  variante é aceito. Uma menção separada a Produto Controle fica pendente.

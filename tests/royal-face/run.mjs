@@ -116,6 +116,77 @@ for (const [surface, removeQualifier] of [
   });
 }
 
+check('Recusa repetir o desconto sem “até” quando a oferta já traz o qualificador no texto', () => {
+  const invalid = copy(offerGrid);
+  const post = invalid.posts[0];
+  delete post.offer.qualifier;
+  post.caption = 'Aproveite 50% de desconto.';
+  stamp(post);
+
+  assert.equal(missingQualifier(invalid), true);
+  assert.throws(() => renderReview(invalid, {mode: 'client', assetRoot: out}), /QUALIFICADOR/);
+});
+
+check('“Até” usado só para indicar o prazo não qualifica o desconto', () => {
+  const fixedDiscount = copy(offerGrid);
+  const post = fixedDiscount.posts[0];
+  delete post.offer.qualifier;
+  post.offer.discountText = '50% de desconto até 31/10';
+  post.caption = 'Aproveite 50% de desconto.';
+  stamp(post);
+
+  assert.equal(missingQualifier(fixedDiscount), false);
+  assert.doesNotThrow(() => renderReview(fixedDiscount, {mode: 'client', assetRoot: out}));
+});
+
+check('A revisão parcial só traz Stories visíveis da seleção ou independentes', () => {
+  const partial = copy(offerGrid);
+  const [offer, other] = partial.posts;
+  const linkedStory = partial.stories[0];
+  linkedStory.text = 'Aproveite 50% de desconto.';
+  partial.stories.push(
+    {code: 'RF-STORY-02', title: 'Story de dois posts', text: 'Sugestão vinculada a duas peças.', relatedPosts: [offer.code, other.code], clientVisible: true},
+    {code: 'RF-STORY-03', title: 'Story independente', text: 'Sugestão independente.', clientVisible: true},
+    {code: 'RF-STORY-04', title: 'Story interno', text: 'Sugestão interna.', clientVisible: false},
+  );
+
+  const html = renderReview(partial, {mode: 'client', codes: [other.code], assetRoot: out}).html;
+  assert(!html.includes(linkedStory.text));
+  assert(!html.includes('Story de dois posts'));
+  assert(html.includes('Story independente'));
+  assert(!html.includes('Story interno'));
+  assert.throws(() => renderReview(partial, {mode: 'client', codes: [offer.code], assetRoot: out}), /QUALIFICADOR/);
+
+  linkedStory.text = 'Aproveite até 50% de desconto.';
+  const mixedStory = partial.stories[1];
+  mixedStory.text = 'Peça 50% de desconto.';
+  const offerOnly = renderReview(partial, {mode: 'client', codes: [offer.code], assetRoot: out}).html;
+  assert(offerOnly.includes(linkedStory.text));
+  assert(!offerOnly.includes(mixedStory.text));
+  assert.throws(() => renderReview(partial, {mode: 'client', codes: [offer.code, other.code], assetRoot: out}), /QUALIFICADOR/);
+
+  mixedStory.text = 'Peça até 50% de desconto.';
+  const validHtml = renderReview(partial, {mode: 'client', codes: [offer.code, other.code], assetRoot: out}).html;
+  assert(validHtml.includes(linkedStory.text));
+  assert(validHtml.includes('Story de dois posts'));
+});
+
+check('Troca de variante aceita o novo nome completo e ainda sinaliza o anterior isolado', () => {
+  const original = grid();
+  const post = original.posts[0];
+  post.product = {name: 'Produto Controle', source: 'Fonte sintética'};
+  post.caption = 'Produto Controle.';
+  const revised = applyRevision(original, request(original, post, {
+    product: {name: 'Produto Controle Plus', source: 'Fonte sintética'},
+    caption: 'Conheça o Produto Controle Plus.',
+  }));
+  const hasOldContent = grid => validateGrid(grid).some(issue => issue.post === post.code && issue.code === 'CONTEUDO_ANTIGO');
+
+  assert.equal(hasOldContent(revised), false);
+  revised.posts[0].caption += ' Oferta anterior para Produto Controle.';
+  assert.equal(hasOldContent(revised), true);
+});
+
 check('Não permite nova oferta fora da vigência',()=>{const g=grid();g.posts[0].offer={confirmed:true,source:'Teste',priceText:'R$ 960',validFrom:'2026-11-01',validTo:'2026-11-30',scope:'Teste'};assert(validateGrid(g).some(i=>i.code==='VIGENCIA'));});
 check('Seleção parcial explícita não bloqueia por pendência de outro post',()=>{const g=grid();g.posts[7].pending=['Oferta a confirmar'];assert.doesNotThrow(()=>renderReview(g,{mode:'client',codes:[g.posts[0].code],assetRoot:out}));assert.throws(()=>renderReview(g,{mode:'client',assetRoot:out}));});
 check('Não usa amostra como peça real',()=>{const g=grid();g.simulation=false;assert.throws(()=>renderReview(g,{mode:'client',assetRoot:out}));});

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {args,read,writeNew,validateGrid,manifestFor,resolveAsset} from './lib.mjs';
+import {args,read,writeNew,validateGrid,manifestFor,resolveAsset,selectReviewStories} from './lib.mjs';
 const here=path.dirname(fileURLToPath(import.meta.url));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const list=items=>'<ul>'+items.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>';
@@ -28,7 +28,7 @@ if(!client){const pending=issues.filter(i=>i.post===p.code);if(pending.length)bo
 if(client)body+='<div class="feedback-tools"><button type="button" data-feedback="'+esc(p.code)+'">Adicionar retorno</button><div class="comments" data-comment-list="'+esc(p.code)+'"></div></div>';
 return '<article class="post" id="'+esc(p.code)+'"><div class="meta">'+esc(p.date)+' · Instagram Feed · '+esc(p.format)+' · '+esc(p.code)+'</div><h3>'+esc(p.title)+'</h3>'+body+'</article>';
 }).join('');
-const stories=grid.stories.filter(s=>!client||s.clientVisible).map(s=>'<article class="story"><div class="meta">'+esc(s.date||'Data sugerida a definir')+' · Sugestão complementar de Stories</div><h3>'+esc(s.title)+'</h3><p class="caption">'+esc(s.text)+'</p><p>'+esc(s.interaction||'')+'</p>'+(!client&&s.reference?'<p>'+safeLink(s.reference)+'</p>':'')+'</article>').join('');
+const stories=selectReviewStories(grid,{mode,codes}).map(s=>'<article class="story"><div class="meta">'+esc(s.date||'Data sugerida a definir')+' · Sugestão complementar de Stories</div><h3>'+esc(s.title)+'</h3><p class="caption">'+esc(s.text)+'</p><p>'+esc(s.interaction||'')+'</p>'+(!client&&s.reference?'<p>'+safeLink(s.reference)+'</p>':'')+'</article>').join('');
 const form=client?'<dialog id="feedback-dialog" aria-labelledby="dialog-title"><form id="feedback-form"><h2 id="dialog-title">Feedback</h2><label>Tipo<select name="kind"><option value="ajuste">Solicitar ajuste</option><option value="comentario">Comentário</option><option value="aprovacao">Aprovar esta versão</option></select></label><label>Mensagem<textarea name="message" maxlength="20000"></textarea></label><label>Nome de quem revisa (opcional)<input name="reviewer" maxlength="120"></label><div class="toolbar"><button type="submit">Salvar no navegador</button><button type="button" id="cancel">Cancelar</button></div></form></dialog>':'';
 const script=client?'<script id="manifest" type="application/json">'+JSON.stringify(manifest).replace(/</g,'\\u003c')+'</script><script>'+fs.readFileSync(path.join(here,'assets/review-feedback.js'),'utf8').replace(/<\/script/gi,'<\\/script')+'</script>':'';
 const dateLabel=esc(fullMonth.charAt(0).toUpperCase()+fullMonth.slice(1));
