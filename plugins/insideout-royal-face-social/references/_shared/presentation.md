@@ -15,9 +15,9 @@ da mesma revisão. Sem fontes privadas, justificativas, briefing ou notas intern
 Não exigir que a cliente aprove antes de ver; exigir conferência interna.
 Mostrar sugestões de Stories como material para desenvolver, com
 `clientVisible: true`. Quando o time escolher um lote parcial, inclua Stories
-vinculados apenas se todos os posts relacionados estiverem na seleção. Stories
-independentes entram quando marcados para a cliente. Valide as ofertas no
-mesmo recorte mostrado no HTML.
+vinculados apenas se todos os posts indicados em `relatedPosts` e `dependencies`
+estiverem na seleção. Stories independentes entram quando marcados para a cliente.
+Valide as ofertas no mesmo recorte mostrado no HTML.
 
 ## Feedback local
 O HTML cliente usa manifesto com marca, mês, versão, códigos estáveis e

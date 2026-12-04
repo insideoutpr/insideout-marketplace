@@ -13,6 +13,10 @@ o post/oferta e Stories ligados. Não substituir globalmente valores iguais.
 Legenda sem preço pode permanecer intacta.
 Confira “até” em cada ocorrência do desconto em títulos, telas, legendas e
 Stories vinculados, inclusive quando a oferta se repete no mesmo texto.
+Se a oferta traz mais de um percentual, confira cada percentual qualificado.
+Quando a condição mistura descontos fixos e percentuais máximos, registre
+“até” antes de cada percentual máximo no texto confirmado. Use o campo de
+qualificador apenas quando todos os percentuais forem máximos.
 
 Produto novo invalida conferência do benefício/embalagem e campos dependentes.
 Não inventar equivalência. Texto geral sem alegação específica pode avançar,

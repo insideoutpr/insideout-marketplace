@@ -26,9 +26,15 @@ Registre a troca da arte e confira se a revisão está pronta para a cliente.
 
 - Gere uma revisão parcial com um post independente. O Story vinculado à
   oferta fica fora do HTML. Ao incluir o post da oferta, o Story sem “até”
-  volta ao recorte e impede a geração.
+  volta ao recorte e impede a geração. Repita com o vínculo registrado só em
+  `dependencies` e confirme que editar o texto do Story mantém esse vínculo.
 - Mantenha “até 50%” no texto confirmado da oferta e deixe o campo separado
   de qualificador vazio. A legenda com “50% de desconto” continua impedindo
   a geração do HTML da cliente.
+- Confirme “até 30% no combo A e até 45% no combo B”. Se a legenda omitir
+  “até” só no segundo percentual, a geração fica pendente. Com “30% no combo A
+  e até 45% no combo B” no texto confirmado e o campo de qualificador vazio,
+  somente o segundo percentual precisa de “até” na legenda.
 - Troque Produto Controle por Produto Controle Plus. O nome completo da nova
-  variante é aceito. Uma menção separada a Produto Controle fica pendente.
+  variante é aceito mesmo com quebra de linha ou espaço inquebrável no mesmo
+  campo. Com “Produto Controle” no título e “Plus” na tela, o título fica pendente.

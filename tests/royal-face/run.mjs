@@ -139,6 +139,33 @@ check('“Até” usado só para indicar o prazo não qualifica o desconto', () 
   assert.doesNotThrow(() => renderReview(fixedDiscount, {mode: 'client', assetRoot: out}));
 });
 
+check('Confere todos os percentuais qualificados em uma oferta', () => {
+  const multiple = copy(offerGrid);
+  multiple.stories = [];
+  const post = multiple.posts[0];
+  post.title = 'Condições dos combos';
+  post.slides[0].headline = 'Consulte a unidade';
+  post.offer.discountText = 'Até 30% no combo A e até 45% no combo B';
+  post.caption = 'Até 30% no combo A e 45% no combo B.';
+  stamp(post);
+
+  assert.throws(() => renderReview(multiple, {mode: 'client', assetRoot: out}), /QUALIFICADOR/);
+  delete post.offer.qualifier;
+  post.offer.discountText = '30% no combo A e até 45% no combo B';
+  post.caption = '30% no combo A e 45% no combo B.';
+  stamp(post);
+  assert.throws(() => renderReview(multiple, {mode: 'client', assetRoot: out}), /QUALIFICADOR/);
+
+  post.caption = '30% no combo A e até 45% no combo B.';
+  stamp(post);
+  assert.doesNotThrow(() => renderReview(multiple, {mode: 'client', assetRoot: out}));
+
+  post.offer.qualifier = 'até';
+  post.offer.discountText = '30% no combo A e 45% no combo B';
+  stamp(post);
+  assert.throws(() => renderReview(multiple, {mode: 'client', assetRoot: out}), /QUALIFICADOR/);
+});
+
 check('A revisão parcial só traz Stories visíveis da seleção ou independentes', () => {
   const partial = copy(offerGrid);
   const [offer, other] = partial.posts;
@@ -171,6 +198,34 @@ check('A revisão parcial só traz Stories visíveis da seleção ou independent
   assert(validHtml.includes('Story de dois posts'));
 });
 
+check('Um vínculo só em dependencies delimita o recorte e a validação do Story', () => {
+  const partial = copy(offerGrid);
+  const [offer, other] = partial.posts;
+  const story = partial.stories[0];
+  story.relatedPosts = [];
+  story.dependencies = [{postCode: offer.code, contentHash: contentHash(offer)}];
+  story.text = 'Aproveite 50% de desconto.';
+
+  const html = renderReview(partial, {mode: 'client', codes: [other.code], assetRoot: out}).html;
+  assert(!html.includes(story.text));
+  assert.throws(() => renderReview(partial, {mode: 'client', codes: [offer.code], assetRoot: out}), /QUALIFICADOR/);
+
+  const corrected = applyRevision(partial, request(partial, offer, {}, {text: 'Aproveite até 50% de desconto.'}));
+  assert.deepEqual(corrected.stories[0].dependencies, story.dependencies);
+  const correctedHtml = renderReview(corrected, {mode: 'client', codes: [offer.code], assetRoot: out}).html;
+  assert(correctedHtml.includes(corrected.stories[0].text));
+
+  const detached = applyRevision(partial, request(partial, offer, {}, {relatedPosts: [], text: 'Sugestão independente.'}));
+  assert.deepEqual(detached.stories[0].dependencies, []);
+
+  const splitLinks = copy(corrected);
+  splitLinks.stories[0].relatedPosts = [other.code];
+  const review = codes => renderReview(splitLinks, {mode: 'client', codes, assetRoot: out}).html;
+  assert(!review([offer.code]).includes(story.title));
+  assert(!review([other.code]).includes(story.title));
+  assert(review([offer.code, other.code]).includes(story.title));
+});
+
 check('Troca de variante aceita o novo nome completo e ainda sinaliza o anterior isolado', () => {
   const original = grid();
   const post = original.posts[0];
@@ -184,6 +239,25 @@ check('Troca de variante aceita o novo nome completo e ainda sinaliza o anterior
 
   assert.equal(hasOldContent(revised), false);
   revised.posts[0].caption += ' Oferta anterior para Produto Controle.';
+  assert.equal(hasOldContent(revised), true);
+});
+
+check('A variante pode quebrar linha no mesmo texto sem mascarar menções em outro campo', () => {
+  const original = grid();
+  const post = original.posts[0];
+  post.product = {name: 'Produto Controle', source: 'Fonte sintética'};
+  const revised = applyRevision(original, request(original, post, {
+    product: {name: 'Produto Controle Plus', source: 'Fonte sintética'},
+    caption: 'Conheça o Produto Controle\nPlus.',
+  }));
+  const hasOldContent = grid => validateGrid(grid).some(issue => issue.post === post.code && issue.code === 'CONTEUDO_ANTIGO');
+
+  assert.equal(hasOldContent(revised), false);
+  revised.posts[0].caption = 'Conheça o Produto Controle\u00a0Plus.';
+  assert.equal(hasOldContent(revised), false);
+
+  revised.posts[0].title = 'Produto Controle';
+  revised.posts[0].slides[0].headline = 'Plus';
   assert.equal(hasOldContent(revised), true);
 });
 
