@@ -13,15 +13,56 @@ export const publicHash=p=>hash({content:publicContent(p),assets:(p.assets||[]).
 export const stateHash=g=>hash(g);
 const postTextFields = post => [
   post.title,
-  ...(post.slides || []).map(slide => [slide.headline, slide.support].filter(Boolean).join(' ')),
+  ...(post.slides || []).flatMap(slide => [slide.headline, slide.support]),
   post.caption
 ];
-export const textOf = post => postTextFields(post).join('\n');
+export const textOf = post => [
+  post.title,
+  ...(post.slides || []).map(slide => [slide.headline, slide.support].filter(Boolean).join(' ')),
+  post.caption
+].join('\n');
 const nonblank=s=>typeof s==='string'&&s.trim().length>0;
 const percentage = /\d+(?:[.,]\d+)?\s*%/gu;
-const normalizedPercentage = value => value.replace(/\s/gu, '').replace(',', '.');
 const escapePattern = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const hasUpToPrefix = (text, index) => /(?:^|[^\p{L}\p{N}_])até\s+$/iu.test(text.slice(0, index));
+const normalizeMention = value => value.normalize('NFKC').replace(/\s+/gu, ' ').trim();
+
+function normalizedPercentage(value) {
+  const [whole, fraction = ''] = value.replace(/\s*%$/u, '').split(/[.,]/u);
+  const decimal = fraction.replace(/0+$/u, '');
+  return `${whole.replace(/^0+(?=\d)/u, '')}${decimal ? `.${decimal}` : ''}%`;
+}
+
+function discountClauses(text) {
+  const clauses = [];
+  for (const sentence of text.split(/[;!?]|(?<!\d)\.|\.(?!\d)/u)) {
+    let [clause, ...parts] = sentence.split(/(\s+(?:e|enquanto)\s+|(?<!\d),|,(?!\d))/iu);
+    for (let i = 0; i < parts.length; i += 2) {
+      const connector = parts[i];
+      const next = parts[i + 1];
+      // Keep shared scopes together, as in “30% no combo A e no combo B”.
+      if (clause.search(percentage) !== -1 && next.search(percentage) !== -1) {
+        clauses.push(clause);
+        clause = next;
+      } else {
+        clause += connector + next;
+      }
+    }
+    clauses.push(clause);
+  }
+  return clauses;
+}
+
+function discountPercentages(text, globalQualifier = false) {
+  return discountClauses(text).flatMap(clause => [...clause.matchAll(percentage)].map(match => {
+    const value = normalizedPercentage(match[0]);
+    const qualified = hasUpToPrefix(clause, match.index);
+    const prefix = clause.slice(0, match.index);
+    const suffix = clause.slice(match.index + match[0].length);
+    const condition = `${qualified ? prefix.replace(/até\s+$/iu, '') : prefix}${value}${suffix}`;
+    return {value, maximum: globalQualifier || qualified, condition: normalizeMention(condition).toLowerCase()};
+  }));
+}
 
 function storyPostCodes(story) {
   const dependentPosts = (story.dependencies || []).map(dependency => dependency.postCode);
@@ -32,8 +73,6 @@ export function selectReviewStories(grid, {mode, codes = null}) {
   if (mode !== 'client') return grid.stories;
   return grid.stories.filter(story => story.clientVisible && (!codes || storyPostCodes(story).every(code => codes.includes(code))));
 }
-
-const normalizeMention = value => value.normalize('NFKC').replace(/\s+/gu, ' ').trim();
 
 function containsPreviousTerm(text, previous, replacement) {
   const normalizedText = normalizeMention(text);
@@ -51,35 +90,29 @@ function missingDiscountQualifier(post, linkedStories) {
   const {discountText, qualifier} = post.offer;
   const offerText = discountText.normalize('NFKC').trim();
   const globalQualifier = nonblank(qualifier) && /^até$/iu.test(qualifier.normalize('NFKC').trim());
-  const amounts = [...offerText.matchAll(percentage)];
-  const qualifiedAmounts = new Set(amounts
-    .filter(match => globalQualifier || hasUpToPrefix(offerText, match.index))
-    .map(([amount]) => normalizedPercentage(amount)));
-
-  let discountOccurrences = percentage;
-  if (amounts.length) {
-    if (!qualifiedAmounts.size) return false;
-  } else {
-    const discount = offerText.replace(/^até\s+/iu, '');
-    if (!globalQualifier && discount === offerText) return false;
-    discountOccurrences = new RegExp(escapePattern(discount), 'giu');
-  }
   const fields = [
-    post.title,
-    ...(post.slides || []).flatMap(slide => [slide.headline, slide.support]),
-    post.caption,
+    ...postTextFields(post),
     ...linkedStories.flatMap(story => [story.title, story.text, story.interaction])
-  ].filter(nonblank);
+  ].filter(nonblank).map(field => field.normalize('NFKC'));
 
-  return fields.some(field => {
-    const text = field.normalize('NFKC');
-    const matches = text.matchAll(discountOccurrences);
-    for (const match of matches) {
-      if (amounts.length && !qualifiedAmounts.has(normalizedPercentage(match[0]))) continue;
-      if (!hasUpToPrefix(text, match.index)) return true;
-    }
-    return false;
-  });
+  const amounts = discountPercentages(offerText, globalQualifier);
+  if (amounts.length) {
+    const maximums = amounts.filter(amount => amount.maximum);
+    if (!maximums.length) return false;
+    const maximumValues = new Set(maximums.map(amount => amount.value));
+    const maximumConditions = new Set(maximums.map(amount => amount.condition));
+    const fixedConditions = new Set(amounts.filter(amount => !amount.maximum).map(amount => amount.condition));
+
+    return fields.some(field => discountPercentages(field).some(amount => {
+      if (amount.maximum || !maximumValues.has(amount.value)) return false;
+      return !fixedConditions.has(amount.condition) || maximumConditions.has(amount.condition);
+    }));
+  }
+
+  const discount = offerText.replace(/^até\s+/iu, '');
+  if (!globalQualifier && discount === offerText) return false;
+  const discountOccurrences = new RegExp(escapePattern(discount), 'giu');
+  return fields.some(field => [...field.matchAll(discountOccurrences)].some(match => !hasUpToPrefix(field, match.index)));
 }
 
 function validDate(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return false;const d=new Date(s+'T12:00:00Z');return !Number.isNaN(+d)&&d.toISOString().slice(0,10)===s;}

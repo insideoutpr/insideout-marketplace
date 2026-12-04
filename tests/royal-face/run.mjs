@@ -166,6 +166,57 @@ check('Confere todos os percentuais qualificados em uma oferta', () => {
   assert.throws(() => renderReview(multiple, {mode: 'client', assetRoot: out}), /QUALIFICADOR/);
 });
 
+check('Mantém o qualificador quando o mesmo percentual muda de notação', () => {
+  const grid = copy(offerGrid);
+  const post = grid.posts[0];
+  grid.stories = [];
+  delete post.offer.qualifier;
+  post.offer.discountText = 'Até 30% no combo A e até 45% no combo B';
+  const review = () => renderReview(grid, {mode: 'client', assetRoot: out});
+
+  for (const rate of ['45,0%', '45.00 %', '045,000%']) {
+    post.caption = `Até 30% no combo A e ${rate} no combo B.`;
+    stamp(post);
+    assert.throws(review, /QUALIFICADOR/, rate);
+
+    post.caption = `Até 30% no combo A e até ${rate} no combo B.`;
+    stamp(post);
+    assert.doesNotThrow(review, rate);
+  }
+});
+
+check('Distingue desconto fixo e máximo com o mesmo percentual por condição', () => {
+  const grid = copy(offerGrid);
+  const post = grid.posts[0];
+  grid.stories = [];
+  delete post.offer.qualifier;
+  post.offer.discountText = '30% fixos no combo A e até 30% no combo B';
+  const review = () => renderReview(grid, {mode: 'client', assetRoot: out});
+
+  for (const caption of [
+    '30% fixos no combo A e até 30% no combo B.',
+    '30% fixos no combo A, até 30% no combo B.',
+    'Até 30% no combo B; 30,0% fixos no combo A.',
+    '30% fixos no combo A.'
+  ]) {
+    post.caption = caption;
+    stamp(post);
+    assert.doesNotThrow(review, caption);
+  }
+
+  for (const caption of [
+    '30% fixos no combo A e 30,0% no combo B.',
+    '30% fixos no combo B.',
+    '30% fixos no combo A e no combo B.',
+    '30% fixos no combo A, no combo B.',
+    'Aproveite 30% de desconto.'
+  ]) {
+    post.caption = caption;
+    stamp(post);
+    assert.throws(review, /QUALIFICADOR/, caption);
+  }
+});
+
 check('A revisão parcial só traz Stories visíveis da seleção ou independentes', () => {
   const partial = copy(offerGrid);
   const [offer, other] = partial.posts;
@@ -259,6 +310,29 @@ check('A variante pode quebrar linha no mesmo texto sem mascarar menções em ou
   revised.posts[0].title = 'Produto Controle';
   revised.posts[0].slides[0].headline = 'Plus';
   assert.equal(hasOldContent(revised), true);
+});
+
+check('Valida título e apoio da mesma tela como campos independentes', () => {
+  const original = grid();
+  const post = original.posts[0];
+  post.product = {name: 'Produto Controle', source: 'Fonte sintética'};
+  const revised = applyRevision(original, request(original, post, {
+    product: {name: 'Produto Controle Plus', source: 'Fonte sintética'},
+    caption: 'Conheça o Produto Controle Plus.',
+  }));
+  const slide = revised.posts[0].slides[0];
+  const hasOldContent = () => validateGrid(revised).some(issue => issue.post === post.code && issue.code === 'CONTEUDO_ANTIGO');
+
+  slide.headline = 'Produto Controle';
+  slide.support = 'Plus de vantagens para o combo';
+  assert.equal(hasOldContent(), true);
+
+  slide.headline = 'Conheça o Produto Controle\nPlus';
+  slide.support = 'Confira as condições';
+  assert.equal(hasOldContent(), false);
+
+  slide.support = 'O Produto Controle faz parte do combo';
+  assert.equal(hasOldContent(), true);
 });
 
 check('Não permite nova oferta fora da vigência',()=>{const g=grid();g.posts[0].offer={confirmed:true,source:'Teste',priceText:'R$ 960',validFrom:'2026-11-01',validTo:'2026-11-30',scope:'Teste'};assert(validateGrid(g).some(i=>i.code==='VIGENCIA'));});

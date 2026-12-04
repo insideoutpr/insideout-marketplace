@@ -17,10 +17,14 @@ Se a oferta traz mais de um percentual, confira cada percentual qualificado.
 Quando a condição mistura descontos fixos e percentuais máximos, registre
 “até” antes de cada percentual máximo no texto confirmado. Use o campo de
 qualificador apenas quando todos os percentuais forem máximos.
+Formatos equivalentes como “45%” e “45,0%” seguem a mesma regra. Se condições
+fixas e máximas tiverem o mesmo percentual, preserve no texto a condição
+confirmada que identifica o desconto fixo. Uma menção ambígua fica pendente.
 
 Produto novo invalida conferência do benefício/embalagem e campos dependentes.
 Não inventar equivalência. Texto geral sem alegação específica pode avançar,
 sinalizando a lacuna. Asset exato ausente não fecha seleção.
+Confira o nome da variante no título e no apoio de cada tela separadamente.
 Reutilizar imagem correta após nova conferência é possível; não se exige
 produzir outra arte sem alteração visual.
 
