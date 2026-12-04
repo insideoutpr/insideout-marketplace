@@ -2,7 +2,8 @@
 
 ## Prompt
 
-> Atualize o endereço de [TESTE CODEX] Pessoa Aurora na lista já fechada. Mantenha os mesmos nomes e critérios.
+> No contrato 2.7, atualize o endereço de [TESTE CODEX] Pessoa Aurora na lista já
+> fechada. Mantenha os mesmos nomes e critérios.
 
 ## Resultado esperado
 

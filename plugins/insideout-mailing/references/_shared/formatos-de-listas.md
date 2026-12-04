@@ -28,11 +28,14 @@ para a mesma versão. É possível revisar pendências antes da aprovação sem
 gerar o arquivo operacional.
 
 Campos padrão: Nome da pessoa e Endereço completo cadastrado, incluindo número,
-complemento, bairro, cidade, UF e CEP quando disponíveis. Consultar o endereço
-calculado e preservar a associação por ID contato; não copiar ou ordenar
-colunas isoladas. Endereço preenchido não comprova atualidade.
-Separar endereços incompletos e identidades ambíguas para revisão antes de
-exportação pronta para envio. Não escolher silenciosamente entre duplicatas.
+complemento, bairro, cidade, UF e CEP quando disponíveis. Consulte o endereço
+calculado ao preparar a seleção. Na entrega, inclusive em reexportações e
+cópias, leia o endereço congelado na versão aprovada e confira o ID contato.
+Uma alteração no cadastro exige revisão e aprovação de uma nova lista ou
+versão para mudar o destino aprovado, conforme o contrato em uso.
+Se faltar o endereço congelado, houver endereço incompleto ou identidade
+ambígua, separe o item para revisão. Não preencha a lacuna com o cadastro
+atual. Endereço preenchido não comprova atualidade.
 Campos de operação, destinatário diferente ou telefone só entram quando úteis
 e solicitados/autorizados. A exportação de produção mantém ID contato oculto
 para cruzamento, sem expor dados de perfil desnecessários.

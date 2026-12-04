@@ -15,7 +15,8 @@ Descubra a versão do contrato antes de escolher o destino da escrita.
 ## Formato da entrega
 
 Aplicar os dois formatos de formatos-de-listas.md conforme o público:
-cliente = Nome + links de redes + Defesa; produção = Nome + Endereço completo.
+cliente = Nome + links de redes + Defesa; produção = Nome + endereço congelado
+na versão aprovada.
 Quando ambos forem pedidos, entregar arquivos distintos por público, preservando
 a seleção e a versão por IDs. Dados logísticos não entram no arquivo cliente,
 nem ocultos. Respeitar pedido explícito de Excel em exportações/simulações.
@@ -71,8 +72,8 @@ automaticamente o destino só porque o plugin é mais novo.
    ou Contatos e Vínculos no 1.0. No 2.0,
    filtre categorias por token exato entre valores separados por ponto e vírgula. Não presumir que uma categoria é
    exclusiva nem excluir relações anteriores sem critério explícito.
-3. Aplique a regra de nova lista e retomada da referência de listas e
-   histórico. Verifique o destino e apresente conflitos antes de gravar.
+3. Aplique a regra de listas centrais da referência de listas e histórico.
+   Verifique o destino e apresente conflitos antes de gravar.
 4. Entregue a seleção com razões e pendências. Solicite aprovação do lote e
    aceite exceções por contato.
 5. Grave somente Listas e Itens de lista aprovados, com chaves inequívocas.

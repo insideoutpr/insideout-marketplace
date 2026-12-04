@@ -17,6 +17,8 @@ em exportação pronta para envio. Endereço completo não prova que foi validad
 explique o que foi conferido. Não expor CPF ou perfil sensível em exportações
 logísticas se não forem necessários.
 
+### Listas externas — contratos 2.5 a 2.7
+
 Cada pedido novo de seleção ou alteração gera uma lista independente,
 com novo ID, versão inicial 1 e aprovação própria, mesmo com nomes e
 critérios idênticos. Para uma alteração solicitada a partir de uma lista
@@ -31,6 +33,18 @@ preserve seu ID ao retomar. Sem prova de que é a mesma operação,
 semelhança de nome, critérios, contatos ou campos não basta para retomar.
 Se o resultado anterior for incerto, confira o destino antes de gravar
 novamente; apresente conflitos em vez de sobrescrever.
+
+### Listas centrais — contratos 1.0 a 2.4
+
+Localize a lista por ação quando houver, nome e finalidade. Confira IDs,
+versões e conteúdo antes de decidir se é a mesma lista. Se houver mais de uma
+candidata ou versões conflitantes, resolva a ambiguidade antes de escrever.
+Uma lista inédita recebe ID próprio e versão 1. Um rascunho existente pode
+receber alterações aprovadas na mesma versão. Em uma lista fechada, qualquer
+alteração aprovada gera a próxima versão sob o mesmo ID, preservando os itens
+congelados das versões anteriores. A mesma lista com critérios, seleção e
+conteúdo idênticos reutiliza a versão existente. Releia por ID e versão antes
+de repetir uma escrita de resultado incerto.
 
 ## Histórico por contato
 

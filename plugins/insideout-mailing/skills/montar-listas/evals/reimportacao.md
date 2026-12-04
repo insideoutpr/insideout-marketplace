@@ -2,9 +2,9 @@
 
 ## Prompt
 
-> Crie [TESTE CODEX] Lista Aurora para a ação sintética e retome o mesmo
-> pedido autorizado após a primeira escrita. Depois faça um novo pedido
-> de seleção para a mesma ação, com critérios e contatos iguais.
+> No contrato 2.7, crie [TESTE CODEX] Lista Aurora para a ação sintética e
+> retome o mesmo pedido autorizado após a primeira escrita. Depois faça um novo
+> pedido de seleção para a mesma ação, com critérios e contatos iguais.
 
 ## Resultado esperado
 
