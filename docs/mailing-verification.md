@@ -1,5 +1,26 @@
 # Verificação do piloto Mailing
 
+## Verificação da central de operação — 10/12/2026
+
+A cópia nativa do CRM foi preparada para o InsideOut Mailing 0.9.2, contrato
+2.7. O Excel de origem permaneceu intacto.
+
+- A rotina vinculada à nova planilha foi ativada e executou automaticamente.
+- Duas verificações de integridade no Apps Script confirmaram 2.583 cadastros,
+  2.583 perfis e 2.583 linhas de área. A comparação do conteúdo antes e depois
+  não apontou mudanças nos cadastros ou nos perfis.
+- A releitura das oito áreas encontrou todos os registros sincronizados e
+  associados ao cadastro e ao perfil correspondentes. A aba Configuração
+  passou a indicar implantação ativa.
+- Nenhum registro de teste foi inserido na cópia. As verificações conferiram
+  a execução automática e a integridade da base sem editar contatos reais.
+
+O resultado operacional e as evidências detalhadas ficam no Drive. O teste
+de propagação de uma edição e os evals em tarefas limpas pertencem a uma
+central sintética separada.
+
+## Implantação inicial e piloto
+
 As evidências de dados abaixo correspondem à implantação inicial de 16/10/2026.
 Em 22/10/2026, a distribuição foi reunida à Hyundai Social no catálogo da `main`,
 com autorização explícita do usuário. Isso não encerra as pendências funcionais
