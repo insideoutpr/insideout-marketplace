@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "insideout-institucional-social",
+  "version": "0.1.1",
+  "description": "Planejamento da comunicação da própria Inside Out: coleta por e-mail, grid de Instagram e LinkedIn, revisões de Heloisa e Felipe e briefings no Drive.",
+  "author": { "name": "InsideOut" },
+  "keywords": ["insideout", "institucional", "grid", "social", "google-drive"],
+  "extensions": {
+    "com.openai": {
+      "apps": "./.app.json",
+      "onboardingSkill": "./skills/run-cycle/SKILL.md",
+      "interface": {
+        "displayName": "InsideOut Institucional Social",
+        "shortDescription": "Da coleta de pautas aos briefings da IO.",
+        "longDescription": "Heloisa conduz o mês da própria agência: coleta de pautas por Gmail, pesquisa, calendário no Drive, revisão de Heloisa, aprovação de Felipe e briefings completos. Instagram de 2 a 3 posts por semana e LinkedIn de 1 por semana. Vagas sob demanda. Sem produção de mídia ou publicação nesta versão.",
+        "developerName": "InsideOut",
+        "category": "Productivity",
+        "capabilities": ["Read", "Write"],
+        "brandColor": "#465E68",
+        "logo": "./assets/logo-colorido.png",
+        "defaultPrompt": [
+          "Configure o fluxo da Heloisa para o social institucional da Inside Out.",
+          "Vamos preparar o grid da própria Inside Out para o próximo mês.",
+          "Retome o mês da IO e mostre o que aguarda Heloisa ou Felipe.",
+          "Prepare os briefings dos conteúdos da IO aprovados por Felipe."
+        ]
+      }
+    }
+  }
+}
