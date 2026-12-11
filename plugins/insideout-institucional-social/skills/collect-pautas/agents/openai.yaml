@@ -1,0 +1,7 @@
+interface:
+  display_name: "Coletar pautas da IO"
+  short_description: "Solicite e consolide as pautas dos times da IO."
+  default_prompt: "Use $collect-pautas para o social institucional da própria Inside Out."
+
+policy:
+  allow_implicit_invocation: true

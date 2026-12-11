@@ -8,7 +8,7 @@
     "index": ".agent-smith/index.json",
     "skills": "plugins"
   },
-  "lastUpdated": "2026-12-03T16:39:10Z",
+  "lastUpdated": "2026-12-11T00:00:00Z",
   "components": [
     {
       "id": "mcp:insideout-hyundai-social:airtable",
@@ -255,6 +255,70 @@
       "plugin": "insideout-royal-face-social",
       "canonicalPath": "plugins/insideout-royal-face-social/skills/run-cycle/SKILL.md",
       "description": "Conduz ou retoma o planejamento mensal e a revisão de conteúdo da Royal Face, do briefing às planilhas e ao HTML da cliente. Não atende influenciadores, roteiros ou outras marcas."
+    },
+    {
+      "id": "skill:insideout-institucional-social:run-cycle",
+      "type": "skill",
+      "name": "run-cycle",
+      "plugin": "insideout-institucional-social",
+      "canonicalPath": "plugins/insideout-institucional-social/skills/run-cycle/SKILL.md",
+      "description": "Configura, conduz e retoma o social institucional com Heloisa e documentos no Drive."
+    },
+    {
+      "id": "skill:insideout-institucional-social:collect-pautas",
+      "type": "skill",
+      "name": "collect-pautas",
+      "plugin": "insideout-institucional-social",
+      "canonicalPath": "plugins/insideout-institucional-social/skills/collect-pautas/SKILL.md",
+      "description": "Solicita e consolida pautas pelo Gmail da Heloisa, com envio autorizado e retomada."
+    },
+    {
+      "id": "skill:insideout-institucional-social:research-month",
+      "type": "skill",
+      "name": "research-month",
+      "plugin": "insideout-institucional-social",
+      "canonicalPath": "plugins/insideout-institucional-social/skills/research-month/SKILL.md",
+      "description": "Cruza pautas, histórico, datas e oportunidades verificadas para a própria IO."
+    },
+    {
+      "id": "skill:insideout-institucional-social:generate-grid",
+      "type": "skill",
+      "name": "generate-grid",
+      "plugin": "insideout-institucional-social",
+      "canonicalPath": "plugins/insideout-institucional-social/skills/generate-grid/SKILL.md",
+      "description": "Compõe o calendário por rede, com revisão da Heloisa e aprovação posterior do Felipe."
+    },
+    {
+      "id": "skill:insideout-institucional-social:generate-briefings",
+      "type": "skill",
+      "name": "generate-briefings",
+      "plugin": "insideout-institucional-social",
+      "canonicalPath": "plugins/insideout-institucional-social/skills/generate-briefings/SKILL.md",
+      "description": "Escreve briefings, textos por tela/cena e legendas dos conteúdos aprovados."
+    },
+    {
+      "id": "skill:insideout-institucional-social:curate-history",
+      "type": "skill",
+      "name": "curate-history",
+      "plugin": "insideout-institucional-social",
+      "canonicalPath": "plugins/insideout-institucional-social/skills/curate-history/SKILL.md",
+      "description": "Consulta ou atualiza padrões editoriais do Instagram oficial, com cobertura e limites."
+    },
+    {
+      "id": "mcp:insideout-institucional-social:gmail",
+      "type": "mcp",
+      "name": "gmail",
+      "plugin": "insideout-institucional-social",
+      "canonicalPath": "plugins/insideout-institucional-social/.app.json",
+      "description": "Conexão oficial gmail; conta e permissões verificadas no uso."
+    },
+    {
+      "id": "mcp:insideout-institucional-social:google-drive",
+      "type": "mcp",
+      "name": "google-drive",
+      "plugin": "insideout-institucional-social",
+      "canonicalPath": "plugins/insideout-institucional-social/.app.json",
+      "description": "Conexão oficial google-drive; conta e permissões verificadas no uso."
     }
   ],
   "adapters": [
@@ -471,6 +535,60 @@
       "status": "shared",
       "path": "plugins/insideout-royal-face-social/skills/run-cycle/SKILL.md",
       "sourcePath": "plugins/insideout-royal-face-social/skills/run-cycle"
+    },
+    {
+      "componentId": "skill:insideout-institucional-social:run-cycle",
+      "harness": "codex",
+      "status": "shared",
+      "path": "plugins/insideout-institucional-social/skills/run-cycle/SKILL.md",
+      "sourcePath": "plugins/insideout-institucional-social/skills/run-cycle"
+    },
+    {
+      "componentId": "skill:insideout-institucional-social:collect-pautas",
+      "harness": "codex",
+      "status": "shared",
+      "path": "plugins/insideout-institucional-social/skills/collect-pautas/SKILL.md",
+      "sourcePath": "plugins/insideout-institucional-social/skills/collect-pautas"
+    },
+    {
+      "componentId": "skill:insideout-institucional-social:research-month",
+      "harness": "codex",
+      "status": "shared",
+      "path": "plugins/insideout-institucional-social/skills/research-month/SKILL.md",
+      "sourcePath": "plugins/insideout-institucional-social/skills/research-month"
+    },
+    {
+      "componentId": "skill:insideout-institucional-social:generate-grid",
+      "harness": "codex",
+      "status": "shared",
+      "path": "plugins/insideout-institucional-social/skills/generate-grid/SKILL.md",
+      "sourcePath": "plugins/insideout-institucional-social/skills/generate-grid"
+    },
+    {
+      "componentId": "skill:insideout-institucional-social:generate-briefings",
+      "harness": "codex",
+      "status": "shared",
+      "path": "plugins/insideout-institucional-social/skills/generate-briefings/SKILL.md",
+      "sourcePath": "plugins/insideout-institucional-social/skills/generate-briefings"
+    },
+    {
+      "componentId": "skill:insideout-institucional-social:curate-history",
+      "harness": "codex",
+      "status": "shared",
+      "path": "plugins/insideout-institucional-social/skills/curate-history/SKILL.md",
+      "sourcePath": "plugins/insideout-institucional-social/skills/curate-history"
+    },
+    {
+      "componentId": "mcp:insideout-institucional-social:gmail",
+      "harness": "codex",
+      "status": "native",
+      "path": "plugins/insideout-institucional-social/.app.json"
+    },
+    {
+      "componentId": "mcp:insideout-institucional-social:google-drive",
+      "harness": "codex",
+      "status": "native",
+      "path": "plugins/insideout-institucional-social/.app.json"
     }
   ],
   "gaps": [],
@@ -519,6 +637,12 @@
           "name": "insideout-memoria-marcas",
           "sourceType": "local",
           "path": "plugins/insideout-memoria-marcas",
+          "managed": true
+        },
+        {
+          "name": "insideout-institucional-social",
+          "sourceType": "local",
+          "path": "plugins/insideout-institucional-social",
           "managed": true
         }
       ]

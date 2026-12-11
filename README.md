@@ -2,7 +2,7 @@
 
 Catálogo oficial da InsideOut para social media, planejamento Hyundai e Royal
 Face, mailing, análise de mar aberto, memória de marcas e governança dos plugins
-no Codex.
+no Codex. Inclui também o planejamento institucional da própria agência.
 
 ## Instalação para o time
 
@@ -18,6 +18,7 @@ codex plugin add insideout-hyundai-social@insideout
 codex plugin add insideout-royal-face-social@insideout
 codex plugin add insideout-mailing@insideout
 codex plugin add insideout-memoria-marcas@insideout
+codex plugin add insideout-institucional-social@insideout
 ```
 
 Se o catálogo já estiver cadastrado, siga o [guia de instalação e atualização](docs/instalacao-plugins.md)
@@ -27,6 +28,35 @@ a `main`.
 Para registrar ou priorizar fricções de
 qualquer produto, instale também `insideout-governance`. Depois, abra uma nova
 tarefa no Codex e peça o trabalho normalmente.
+
+## InsideOut Institucional Social
+
+Versão de piloto: **0.1.1**. Identificador: `insideout-institucional-social@insideout`.
+Atende a comunicação da própria agência; não substitui os plugins dos clientes.
+Heloisa opera e faz a primeira revisão; Felipe aprova o calendário depois.
+
+| Skill | Resultado |
+|---|---|
+| `run-cycle` | Configura o fluxo e conduz a retomada do mês pelo Drive. |
+| `collect-pautas` | Prepara/envia a coleta autorizada e consolida retornos e pendências. |
+| `research-month` | Pesquisa oportunidades e referências para o mês. |
+| `generate-grid` | Planeja Instagram e LinkedIn, com duas revisões distintas. |
+| `generate-briefings` | Produz textos e briefings completos dos conteúdos aprovados. |
+| `curate-history` | Consulta e atualiza o histórico editorial do perfil oficial. |
+
+Gmail e Google Drive são conexões obrigatórias, autorizadas individualmente.
+O estado vive em documentos no Drive: Configuração, Controle do mês, pautas,
+calendário e briefings. A instalação não conecta contas nem concede acesso.
+Instagram: 2–3 posts por semana; LinkedIn: 1 por semana; vagas sob demanda.
+Asana, produção de mídia, publicação e disparos recorrentes ficam fora desta versão.
+
+Veja o [guia de instalação e piloto da Heloisa](docs/institucional-heloisa-pilot-guide.md).
+O ensaio anterior foi local e fictício: não comprova integração real, aprovação
+humana ou disponibilidade de ferramentas no ambiente da operadora. Evals usam
+apenas cenários sintéticos e não enviam mensagens reais.
+
+Validação: `python scripts/validate_institucional_skills.py` e
+`python -m unittest discover -s tests/institucional -v`.
 
 ## InsideOut Estée Lauder Social
 
