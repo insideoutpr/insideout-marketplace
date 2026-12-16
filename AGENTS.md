@@ -28,8 +28,8 @@ e leia cada arquivo selecionado por inteiro.
 | Comportamento Hyundai Social | `plugins/insideout-hyundai-social/skills/*/SKILL.md` |
 | Estado Hyundai Social | base exclusiva **InsideOut Hyundai Social**, sem migração dos testes antigos |
 | Comportamento do Mar Aberto | `plugins/insideout-mar-aberto/skills/*/SKILL.md` |
-| Registro de fricções dos plugins | `plugins/insideout-governance/skills/registrar-friccao/` e aba `Fricções e fixes` do **Acervo de Governança** |
-| Priorização e propostas de fixes | `plugins/insideout-governance/skills/governanca/` e aba `Fricções e fixes` do **Acervo de Governança** |
+| Registro de fricções dos plugins | `plugins/insideout-governance/skills/registrar-friccao/` e aba `Fricções e fixes` da planilha do **Comitê de IA** |
+| Priorização e propostas de fixes | `plugins/insideout-governance/skills/governanca/` e aba `Fricções e fixes` da planilha do **Comitê de IA** |
 | Tom, contexto comum e contrato de dados | `plugins/insideout-social/references/_shared/` |
 | Método, racional por marca e padrões históricos aprovados | tabela viva `Diretrizes de grid` no Airtable |
 | Calendário estável e mecânica de composição | `references/` da skill responsável |
@@ -95,8 +95,8 @@ A orquestradora não refaz o trabalho das etapas. A análise não revisa o
 relatório; o relatório não altera classificações; a coleta não mantém identidade
 pessoal. A skill `registrar-friccao` não corrige a instalação local: após
 sanitização, busca de duplicidade e confirmação, registra na aba
-`Fricções e fixes` do Acervo de Governança. A antiga base Airtable e os arquivos locais
-históricos do Mar Aberto permanecem preservados.
+`Fricções e fixes` da planilha do Comitê de IA. O Acervo de Governança,
+a antiga base Airtable e os arquivos locais do Mar Aberto guardam o histórico.
 `governanca` lê a caixa, ordena casos por impacto e recorrência e sugere
 fixes sem alterar registros, código ou decisões.
 

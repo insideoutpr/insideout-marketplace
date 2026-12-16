@@ -152,7 +152,7 @@
       "name": "registrar-friccao",
       "plugin": "insideout-governance",
       "canonicalPath": "plugins/insideout-governance/skills/registrar-friccao/SKILL.md",
-      "description": "Registra fricções sanitizadas dos plugins InsideOut na aba Fricções e fixes do Acervo de Governança."
+      "description": "Registra fricções sanitizadas dos plugins InsideOut na aba Fricções e fixes da planilha do Comitê de IA."
     },
     {
       "id": "skill:insideout-governance:governanca",
@@ -160,7 +160,7 @@
       "name": "governanca",
       "plugin": "insideout-governance",
       "canonicalPath": "plugins/insideout-governance/skills/governanca/SKILL.md",
-      "description": "Lê a aba Fricções e fixes, prioriza por impacto e recorrência e sugere fixes verificáveis."
+      "description": "Lê a aba Fricções e fixes da planilha do Comitê de IA, prioriza por impacto e recorrência e sugere fixes verificáveis."
     },
     {
       "id": "skill:insideout-mailing:gerir-contatos",
