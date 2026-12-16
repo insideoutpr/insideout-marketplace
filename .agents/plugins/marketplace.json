@@ -93,6 +93,19 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Productivity"
+    },
+    {
+      "name": "insideout-institucional-social",
+      "description": "Comunicação da própria Inside Out: coleta no Gmail, calendário e briefings no Drive, com revisão Heloisa e Felipe.",
+      "source": {
+        "source": "local",
+        "path": "./plugins/insideout-institucional-social"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
     }
   ]
 }

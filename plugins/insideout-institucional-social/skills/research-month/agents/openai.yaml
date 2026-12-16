@@ -1,0 +1,7 @@
+interface:
+  display_name: "Pesquisar o mês da IO"
+  short_description: "Pesquise oportunidades para o social da agência."
+  default_prompt: "Use $research-month para o social institucional da própria Inside Out."
+
+policy:
+  allow_implicit_invocation: true

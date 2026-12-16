@@ -1,0 +1,7 @@
+interface:
+  display_name: "Criar o grid da IO"
+  short_description: "Monte o calendário com revisão Heloisa e Felipe."
+  default_prompt: "Use $generate-grid para o social institucional da própria Inside Out."
+
+policy:
+  allow_implicit_invocation: true
