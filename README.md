@@ -123,19 +123,18 @@ validado separadamente da versão do plugin.
 
 ## InsideOut Governança
 
-Versão atual: 0.3.0.
+Versão atual: 0.3.1.
 
 | Skill | Resultado |
 |---|---|
-| `registrar-friccao` | Prepara um relato sanitizado, pesquisa recorrências e, após confirmação, registra bugs ou melhorias na aba `Fricções e fixes` do **Acervo de Governança**. |
+| `registrar-friccao` | Prepara um relato sanitizado, pesquisa recorrências e, após confirmação, registra bugs ou melhorias na aba `Fricções e fixes` da planilha do **Comitê de IA**. |
 | `governanca` | Lê os casos da mesma aba, prioriza por impacto e recorrência e propõe um fix verificável para cada fricção em formato padronizado, sem alterar registros. |
 
-A aba [`Fricções e fixes`](https://docs.google.com/spreadsheets/d/1w5IWXgefqsb15149T9SlNj6UEKNsJVJxHH4XAixA0uM/edit?gid=1952697901#gid=1952697901)
-é a caixa compartilhada para novos relatos dos plugins, inclusive da própria
-governança. Se a conexão estiver indisponível, a skill entrega um rascunho
-copiável marcado como não registrado. A antiga base Airtable, relatos antigos
-no Social e arquivos locais do Mar Aberto permanecem como histórico, sem
-migração automática. Feedback de cliente sobre posts continua no fluxo
+A [aba de fricções](plugins/insideout-governance/references/_shared/friction-destination.md)
+recebe novos relatos dos plugins, inclusive da própria governança. Se a conexão
+estiver indisponível, a skill entrega um rascunho copiável marcado como não registrado.
+Os registros anteriores ficam no Acervo de Governança e nas fontes históricas.
+Feedback de cliente sobre posts continua no fluxo
 `review-grid-feedback` do Social.
 
 ## Pré-requisitos
@@ -148,7 +147,7 @@ migração automática. Feedback de cliente sobre posts continua no fluxo
   imagem ou vídeo. Esses fluxos podem envolver custo e seguem as aprovações
   previstas no processo.
 - Para fricções dos plugins, acesso à planilha
-  **Acervo de Governança - Inside Out**. A triagem requer leitura; o registro
+  **Comitê de IA | Mapa de capacidades e testes**. A triagem requer leitura. O registro
   requer edição da aba `Fricções e fixes`. As skills não usam formulário nem
   exigem GitHub.
 - Para o Mar Aberto, acesso à exportação oficial da Stilingue e acesso

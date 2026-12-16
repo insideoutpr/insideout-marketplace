@@ -2,9 +2,8 @@
 
 ## Fonte e cobertura
 
-A fonte padrão é a aba
-[`Fricções e fixes`](https://docs.google.com/spreadsheets/d/1w5IWXgefqsb15149T9SlNj6UEKNsJVJxHH4XAixA0uM/edit?gid=1952697901#gid=1952697901)
-da planilha **Acervo de Governança - Inside Out**. Confirme os cabeçalhos A:N,
+A fonte padrão é a indicada em
+`../../../references/_shared/friction-destination.md`. Confirme os cabeçalhos A:N,
 as opções de `Status` e o intervalo da tabela na sessão. Leia todas as linhas
 ocupadas antes de declarar total ou ordem global. Exclua `[TESTE CODEX]` da
 fila real e informe quantas linhas de teste encontrou. `Resolvida` e

@@ -1,6 +1,6 @@
 ---
 name: governanca
-description: Lê as fricções da aba Fricções e fixes do Acervo de Governança, ordena por impacto e recorrência e sugere um fix verificável para cada caso em formato padronizado. Use quando a equipe pedir triagem, priorização ou propostas de correção dos plugins InsideOut.
+description: Lê as fricções da aba Fricções e fixes da planilha do Comitê de IA, ordena por impacto e recorrência e sugere um fix verificável para cada caso em formato padronizado. Use quando a equipe pedir triagem, priorização ou propostas de correção dos plugins InsideOut.
 ---
 
 # Governança das fricções dos plugins InsideOut
@@ -11,9 +11,10 @@ issues ou prioridades em sistemas externos.
 
 ## Preparar a leitura
 
-Leia `references/triage-contract.md` por inteiro. Confirme nesta sessão a
-planilha **Acervo de Governança - Inside Out**, a aba `Fricções e fixes`, os
-cabeçalhos e o intervalo da tabela. Leia todas as linhas ocupadas necessárias
+Leia `../../references/_shared/friction-destination.md` e
+`references/triage-contract.md` por inteiro. Confirme nesta sessão a planilha
+indicada, a aba `Fricções e fixes`, os cabeçalhos e o intervalo da tabela.
+Leia todas as linhas ocupadas necessárias
 ao escopo pedido. Se a leitura for parcial, explicite a cobertura e não
 apresente a fila como ranking completo.
 

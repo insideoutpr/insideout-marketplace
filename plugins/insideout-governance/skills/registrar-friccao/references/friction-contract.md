@@ -2,9 +2,8 @@
 
 ## Destino e escopo
 
-A única caixa para **novos** relatos dos plugins InsideOut é a aba
-[`Fricções e fixes`](https://docs.google.com/spreadsheets/d/1w5IWXgefqsb15149T9SlNj6UEKNsJVJxHH4XAixA0uM/edit?gid=1952697901#gid=1952697901)
-da planilha **Acervo de Governança - Inside Out**. Confirme planilha, aba,
+A única caixa para **novos** relatos dos plugins InsideOut é a indicada em
+`../../../references/_shared/friction-destination.md`. Confirme planilha, aba,
 cabeçalhos A:N, opções de listas e intervalo da tabela na sessão. O link
 identifica o destino; não reutilize índices de linha ou da aba de sessões
 anteriores. A planilha precisa estar acessível a quem registra e mantém os

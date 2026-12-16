@@ -1,12 +1,12 @@
 ---
 name: registrar-friccao
-description: Registra bugs, falhas, disparos inadequados e sugestões sobre os plugins InsideOut na aba Fricções e fixes do Acervo de Governança. Use quando alguém relatar uma fricção do Social, do Mar Aberto ou da própria governança, inclusive sem execução ativa.
+description: Registra bugs, falhas, disparos inadequados e sugestões sobre os plugins InsideOut na aba Fricções e fixes da planilha do Comitê de IA. Use quando alguém relatar uma fricção do Social, do Mar Aberto ou da própria governança, inclusive sem execução ativa.
 ---
 
 # Registrar fricção dos plugins InsideOut
 
 Transforme o relato em uma linha factual, sanitizada e rastreável na aba
-**Fricções e fixes** da planilha **Acervo de Governança - Inside Out**. Esse é
+**Fricções e fixes** da planilha do **Comitê de IA**. Esse é
 sempre o destino de novos relatos dos plugins. Esta skill não corrige a
 instalação nem decide a prioridade da mudança.
 
@@ -15,7 +15,8 @@ Comentários do cliente sobre posts pertencem ao fluxo editorial
 
 ## Preparar
 
-Leia `references/friction-contract.md`. Identifique o plugin e o componente ou
+Leia `../../references/_shared/friction-destination.md` e
+`references/friction-contract.md`. Identifique o plugin e o componente ou
 etapa afetados. Use apenas o contexto fornecido; peça somente os detalhes que
 faltarem para distinguir esperado, observado e impacto. Uma execução ativa ou
 acesso ao estado operacional dos produtos não é necessário.
