@@ -5,8 +5,8 @@ description: Solicita e consolida pautas dos times para o social institucional d
 
 # Coletar pautas
 
-Leia [operação](../../references/operation.md), [configuração](../../references/configuration.md)
-e [Drive](../../references/drive.md). Use o modelo [pedido](../../assets/pedido-de-pautas.md).
+Leia `../../references/operation.md`, `../../references/configuration.md`
+e `../../references/drive.md`. Use o modelo `../../assets/pedido-de-pautas.md`.
 
 ## Solicitar
 
@@ -38,7 +38,10 @@ Não restrinja a pesquisa a mensagens recebidas dentro do mês planejado: a cole
 começa no mês anterior. Para extração truncada, use o original ou a extração
 completa; registre arquivos ilegíveis ou inacessíveis sem declarar leitura integral.
 
-Consolide em Pautas e referências: chave estável, área/cliente, contexto, responsável,
+Antes de resumir respostas ou transferir materiais, aplique a verificação de
+audiência em `../../references/drive.md`, seção “Audiência antes da transferência”.
+Somente para conteúdo liberado, consolide em Pautas e referências: chave estável,
+área/cliente, contexto, responsável,
 data do evento, janela de publicação, papel da IO, resultados com fonte, links de
 materiais, restrições informadas e pendências. Diferencie evento futuro, pauta
 proposta, material disponível e autorização efetiva de divulgação quando informada.

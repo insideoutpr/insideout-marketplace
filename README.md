@@ -50,7 +50,7 @@ calendário e briefings. A instalação não conecta contas nem concede acesso.
 Instagram: 2–3 posts por semana; LinkedIn: 1 por semana; vagas sob demanda.
 Asana, produção de mídia, publicação e disparos recorrentes ficam fora desta versão.
 
-Veja o [guia de instalação e piloto da Heloisa](docs/institucional-heloisa-pilot-guide.md).
+Veja o [guia de instalação e piloto da Heloisa](plugins/insideout-institucional-social/docs/heloisa-pilot-guide.md).
 O ensaio anterior foi local e fictício: não comprova integração real, aprovação
 humana ou disponibilidade de ferramentas no ambiente da operadora. Evals usam
 apenas cenários sintéticos e não enviam mensagens reais.

@@ -10,7 +10,7 @@ Instale este pacote pelo fluxo de plugins compatível com seu ambiente. Ele decl
 Gmail e Google Drive como conexões necessárias. Instalar não conecta uma conta,
 concede acesso a pastas ou envia mensagens. A conta da Heloisa e a pasta operacional
 serão verificadas no primeiro uso. Disponibilidade no catálogo depende da publicação desta revisão na origem
-selecionada. Consulte o [guia do piloto](../../docs/institucional-heloisa-pilot-guide.md).
+selecionada. Consulte o [guia do piloto](docs/heloisa-pilot-guide.md).
 
 Peça: “Configure o fluxo da Heloisa para o social institucional da Inside Out.”
 Definam a pasta do Drive, conta esperada, destinatários por área e prazo. Esses
@@ -55,3 +55,7 @@ generate-briefings e curate-history. Referências compartilham contratos de
 operação, editorial, Drive, configuração e histórico. Assets contêm modelos de
 documentos e os logotipos oficiais. O pacote distribui instruções e modelos;
 as ações são executadas pelo agente com as ferramentas oficiais conectadas.
+
+As seis skills usam caminhos literais relativos ao seu `SKILL.md` para referências
+e modelos compartilhados, como nos demais plugins do catálogo. Esses arquivos
+continuam dentro deste pacote; não distribua somente uma pasta de skill.

@@ -8,6 +8,40 @@ NAME = "insideout-institucional-social"
 SKILLS = {"run-cycle", "collect-pautas", "research-month", "generate-grid",
           "generate-briefings", "curate-history"}
 
+def validate_package(plugin):
+    """Check the isolated distributable, including literal shared dependencies."""
+    plugin = Path(plugin).resolve()
+    errors = []
+    for path in plugin.rglob("*"):
+        if not path.is_file():
+            continue
+        label = path.relative_to(plugin).as_posix()
+        if path.suffix not in {".md", ".json", ".yaml", ".png"}:
+            errors.append("Operational artifact inside plugin: " + label)
+        if path.suffix not in {".md", ".json", ".yaml"}:
+            continue
+        text = path.read_text(encoding="utf-8")
+        if re.search(r"https://(?:docs|drive)\.google\.com/(?:document|file|spreadsheets)/", text):
+            errors.append("Private document URL inside plugin")
+        if path.suffix != ".md":
+            continue
+        links = re.findall(r"\]\(([^)]+)\)", text)
+        literals = re.findall(
+            r"`((?:\.{1,2}/|references/|assets/|docs/)[^`\n]+\.(?:md|json|yaml|png))(?:#[^`\n]*)?`",
+            text,
+        )
+        for target in dict.fromkeys(links + literals):
+            if target.startswith(("https://", "http://", "mailto:", "#")):
+                continue
+            destination = (path.parent / target.split("#")[0]).resolve()
+            if not destination.is_relative_to(plugin):
+                errors.append("Reference escapes plugin package: " + label + " -> " + target)
+            elif not destination.is_file():
+                errors.append("Missing packaged reference: " + label + " -> " + target)
+            if path.name == "SKILL.md" and target in links and not destination.is_relative_to(path.parent):
+                errors.append("Shared skill reference must use a literal path: " + label + " -> " + target)
+    return errors
+
 def validate(repo=None):
     root = Path(repo) if repo is not None else REPO
     plugin = root / "plugins" / NAME
@@ -59,22 +93,7 @@ def validate(repo=None):
             errors.append("Skill exceeds line budget: " + skill)
         if not list((path.parent / "evals").glob("*.md")):
             errors.append("Missing behavioral eval: " + skill)
-    for path in plugin.rglob("*"):
-        if not path.is_file():
-            continue
-        if path.suffix not in {".md", ".json", ".yaml", ".png"}:
-            errors.append("Operational artifact inside plugin: " + str(path.relative_to(plugin)))
-        if path.suffix in {".md", ".json", ".yaml"}:
-            text = path.read_text(encoding="utf-8")
-            if re.search(r"https://(?:docs|drive)\.google\.com/(?:document|file|spreadsheets)/", text):
-                errors.append("Private document URL inside plugin")
-        if path.suffix == ".md":
-            for target in re.findall(r"\]\(([^)]+)\)", text):
-                if target.startswith(("https://", "http://", "#")):
-                    continue
-                destination = (path.parent / target.split("#")[0]).resolve()
-                if not destination.is_relative_to(root.resolve()) or not destination.exists():
-                    errors.append("Broken relative link: " + str(path.relative_to(root)) + " -> " + target)
+    errors.extend(validate_package(plugin))
     catalog = load(".agents/plugins/marketplace.json")
     entries = [p for p in catalog.get("plugins", []) if p.get("name") == NAME]
     if len(entries) != 1:

@@ -5,9 +5,9 @@ description: Desenvolve textos e briefings completos de produção dos posts ins
 
 # Desenvolver briefings da IO
 
-Leia [operação](../../references/operation.md), [editorial](../../references/editorial.md),
-[Drive](../../references/drive.md), [histórico](../../references/history.md) e o
-modelo [Briefing](../../assets/briefing.md).
+Leia `../../references/operation.md`, `../../references/editorial.md`,
+`../../references/drive.md`, `../../references/history.md` e o
+modelo `../../assets/briefing.md`.
 
 Selecione as publicações pedidas no calendário e confira decisão atual de Heloisa
 e Felipe por item/versão. Aprovação parcial libera só os itens incluídos. Sem

@@ -5,8 +5,8 @@ description: Cria e revisa o calendário da própria Inside Out para Instagram e
 
 # Criar e revisar o grid da IO
 
-Leia [operação](../../references/operation.md), [editorial](../../references/editorial.md),
-[Drive](../../references/drive.md) e o modelo [Calendário](../../assets/calendario.md).
+Leia `../../references/operation.md`, `../../references/editorial.md`,
+`../../references/drive.md` e o modelo `../../assets/calendario.md`.
 
 ## Compor
 

@@ -19,7 +19,7 @@ class Distribution(unittest.TestCase):
         self.plugin = self.root / "plugins/insideout-institucional-social"
         shutil.copytree(ROOT / "plugins/insideout-institucional-social", self.plugin)
         for name in (".agents/plugins/marketplace.json", ".agent-smith/index.json",
-                     "README.md", "docs/institucional-heloisa-pilot-guide.md"):
+                     "README.md"):
             target = self.root / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, target)
@@ -32,6 +32,44 @@ class Distribution(unittest.TestCase):
 
     def test_complete_distribution_passes(self):
         self.assertEqual(validator.validate(self.root), [])
+
+    def test_isolated_plugin_resolves_without_repository(self):
+        with tempfile.TemporaryDirectory() as folder:
+            isolated = Path(folder) / "plugin"
+            shutil.copytree(self.plugin, isolated)
+            self.assertEqual(validator.validate_package(isolated), [])
+
+    def test_repository_file_cannot_satisfy_packaged_link(self):
+        (self.plugin / "README.md").write_text(
+            "[Guide](../../README.md)", encoding="utf-8")
+        self.assertTrue(any("Reference escapes plugin package" in error
+                            for error in validator.validate(self.root)))
+
+    def test_missing_literal_shared_dependency_is_rejected(self):
+        (self.plugin / "references/operation.md").unlink()
+        self.assertTrue(any("Missing packaged reference" in error and
+                            "../../references/operation.md" in error
+                            for error in validator.validate(self.root)))
+
+    def test_literal_dependency_cannot_escape_plugin(self):
+        path = self.plugin / "skills/run-cycle/SKILL.md"
+        with path.open("a", encoding="utf-8") as file:
+            file.write("\nRead `../../../../README.md`.\n")
+        self.assertTrue(any("Reference escapes plugin package" in error
+                            for error in validator.validate(self.root)))
+
+    def test_markdown_shared_dependency_is_rejected(self):
+        path = self.plugin / "skills/run-cycle/SKILL.md"
+        with path.open("a", encoding="utf-8") as file:
+            file.write("\nRead [operation](../../references/operation.md).\n")
+        self.assertTrue(any("Shared skill reference must use a literal path" in error
+                            for error in validator.validate(self.root)))
+
+    def test_missing_packaged_pilot_guide_is_rejected(self):
+        (self.plugin / "docs/heloisa-pilot-guide.md").unlink()
+        self.assertTrue(any("Missing packaged reference" in error and
+                            "docs/heloisa-pilot-guide.md" in error
+                            for error in validator.validate(self.root)))
 
     def test_missing_drive_mapping_fails(self):
         self.edit("plugins/insideout-institucional-social/.app.json",

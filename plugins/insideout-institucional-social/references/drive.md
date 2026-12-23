@@ -23,6 +23,22 @@ Não precisa criar pastas vazias se já houver estrutura equivalente. Não criar
 planilhas, HTML hospedado, backend ou Airtable sem pedido. Calendário visual é
 uma tabela por semana/rede, acompanhada do detalhamento no mesmo documento.
 
+## Audiência antes da transferência
+
+Antes de resumir uma resposta ou copiar texto, anexo, link ou material do Gmail
+para um documento, verifique se a audiência efetiva do destino pode receber
+aquela informação. Confira permissões do arquivo e acessos herdados da pasta,
+grupos, domínio e links de compartilhamento; compare com os destinatários e as
+restrições da fonte e com a autorização de divulgação informada pelo responsável.
+Acesso da operadora aos dois locais não comprova autorização de transferência.
+
+Se o público for mais amplo ou não puder ser confirmado, preserve os detalhes
+na fonte. Registre apenas “Informação aguardando autorização para compartilhamento”,
+sem valor, resumo revelador, anexo ou link que exponha a informação restrita.
+Solicite esclarecimento à Heloisa no contexto autorizado e avance nas pautas
+liberadas. Não amplie acessos nem remova restrições para viabilizar a cópia.
+Reconfira antes de retomar uma transferência pendente ou usar outro destino.
+
 ## Controle e identidade
 
 O Controle guarda ciclo/mês/ano, versão atual, configuração, chaves e links dos

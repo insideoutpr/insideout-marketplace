@@ -5,10 +5,10 @@ description: Conduz ou configura o ciclo mensal de social da própria Inside Out
 
 # Conduzir o mês da Inside Out
 
-Leia [operação](../../references/operation.md) e [Drive](../../references/drive.md).
-Para configurar ou resolver campos ausentes, leia [configuração](../../references/configuration.md).
+Leia `../../references/operation.md` e `../../references/drive.md`.
+Para configurar ou resolver campos ausentes, leia `../../references/configuration.md`.
 
-Se o pedido for um mês fictício, leia [simulação](../../references/simulation.md)
+Se o pedido for um mês fictício, leia `../../references/simulation.md`
 e use dados e decisões sintéticos isolados; não exija conexões reais para a
 demonstração local nem trate o exercício como ciclo operacional.
 
@@ -17,7 +17,7 @@ demonstração local nem trate o exercício como ciclo operacional.
 No primeiro uso, descubra as conexões disponíveis e a conta efetiva do Gmail;
 não confunda a conta de Caroline com a conta da Heloisa. Localize a pasta indicada
 pelo time. Sem pasta definida, apresente a estrutura e peça o destino antes de
-escrever no Drive. Preencha o modelo [Configuração](../../assets/configuracao.md)
+escrever no Drive. Preencha o modelo `../../assets/configuracao.md`
 somente com dados conhecidos. Destinatários, prazo e Stories começam pendentes.
 Não envie coleta durante a configuração. Não crie Airtable ou compartilhe pastas.
 
@@ -36,7 +36,7 @@ Coordene as skills deste pacote conforme o estado:
 4. `generate-briefings`: detalhar apenas publicações com aprovação válida.
 5. `curate-history`: consultar a síntese inicial ou atualizá-la sob demanda.
 
-Use [Controle do mês](../../assets/controle-do-mes.md) para registrar o andamento.
+Use `../../assets/controle-do-mes.md` para registrar o andamento.
 Colete decisões no chat e salve o conteúdo exato autorizado. Não envie e-mail a
 Felipe para encaminhar revisão sem pedido explícito; devolva o link a Heloisa.
 “Iniciar o mês” autoriza o planejamento, não presume pedido de envio de e-mail.

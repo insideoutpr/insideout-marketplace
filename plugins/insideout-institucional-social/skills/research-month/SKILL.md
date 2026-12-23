@@ -5,8 +5,8 @@ description: Pesquisa oportunidades do mês para a comunicação da própria Ins
 
 # Preparar oportunidades do mês da IO
 
-Leia [operação](../../references/operation.md), [editorial](../../references/editorial.md),
-[histórico](../../references/history.md) e [Drive](../../references/drive.md).
+Leia `../../references/operation.md`, `../../references/editorial.md`,
+`../../references/history.md` e `../../references/drive.md`.
 
 Parta do mês e das pautas consolidadas, prioridades da Heloisa, referências salvas
 e relatórios disponíveis. Não exija um briefing comercial de cliente. Não invente

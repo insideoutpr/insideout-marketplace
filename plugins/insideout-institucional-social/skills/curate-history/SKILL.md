@@ -5,8 +5,8 @@ description: Consulta ou atualiza o histórico editorial do Instagram oficial da
 
 # Consultar ou atualizar o histórico da IO
 
-Leia [histórico inicial](../../references/history.md), [fontes](../../references/sources.md),
-[editorial](../../references/editorial.md) e [Drive](../../references/drive.md).
+Leia `../../references/history.md`, `../../references/sources.md`,
+`../../references/editorial.md` e `../../references/drive.md`.
 
 Para consulta simples, aplique a síntese inicial com seus limites. Não refaça uma
 coleta completa a cada mês. Para atualização solicitada, delimite a amostra:
