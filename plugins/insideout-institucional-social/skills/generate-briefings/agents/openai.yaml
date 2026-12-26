@@ -1,0 +1,7 @@
+interface:
+  display_name: "Preparar briefings da IO"
+  short_description: "Detalhe os posts aprovados para produção."
+  default_prompt: "Use $generate-briefings para o social institucional da própria Inside Out."
+
+policy:
+  allow_implicit_invocation: true

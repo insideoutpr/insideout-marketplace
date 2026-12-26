@@ -1,0 +1,7 @@
+interface:
+  display_name: "Consultar histórico da IO"
+  short_description: "Aprenda com o Instagram oficial da Inside Out."
+  default_prompt: "Use $curate-history para o social institucional da própria Inside Out."
+
+policy:
+  allow_implicit_invocation: true
