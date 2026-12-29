@@ -14,6 +14,12 @@ demonstração local nem trate o exercício como ciclo operacional.
 
 ## Configurar
 
+Este fluxo é usado no ChatGPT. Para instalação ou atualização, consulte
+`../../docs/heloisa-pilot-guide.md`: importar o ZIP na área de Plugins da web,
+conferir a versão e selecionar o plugin em uma conversa nova. Se faltar a opção
+de upload, informe a dependência de permissão do espaço de trabalho; não
+encaminhe a operadora para terminal ou instalação de outro aplicativo.
+
 No primeiro uso, descubra as conexões disponíveis e a conta efetiva do Gmail;
 não confunda a conta de Caroline com a conta da Heloisa. Localize a pasta indicada
 pelo time. Sem pasta definida, apresente a estrutura e peça o destino antes de

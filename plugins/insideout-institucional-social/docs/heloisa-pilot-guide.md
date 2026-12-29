@@ -1,106 +1,197 @@
-# Instalar e testar o InsideOut Institucional Social
+# InsideOut Institucional Social no ChatGPT — instalação e piloto
 
-Versão candidata: 0.1.1. O fluxo atende à comunicação da própria Inside Out.
-Heloisa revisa primeiro e Felipe aprova depois. O estado vive em documentos no
-Drive; os plugins de clientes e suas bases não são usados por este pacote.
+Versão: **0.1.2**. Use **ChatGPT na web**, na conta e no espaço de trabalho da
+Heloisa. A importação é feita na área de Plugins com o arquivo ZIP.
 
-## Instalar a versão publicada
+## Conteúdo
 
-Estes comandos pressupõem que a versão já está disponível na `main`.
-Enquanto o pedido de revisão estiver aberto, ela não está liberada na origem
-principal. Não considere o pacote instalado só porque ele aparece no GitHub.
+- [Baixar e importar](#baixar-e-importar)
+- [Conectar as contas](#conectar-as-contas)
+- [Funcionamento](#funcionamento)
+- [Roteiro de testes](#roteiro-de-testes)
+- [Avaliação e passagem para uso real](#avaliação-e-passagem-para-uso-real)
 
-No PowerShell do próprio computador, fora do chat, confira `codex --version`.
-Se necessário, instale pelo guia oficial de
-[Codex CLI](https://learn.chatgpt.com/docs/codex/cli).
-Para cadastrar ou atualizar a origem, siga primeiro
-[Instalar e atualizar os plugins](https://github.com/insideoutpr/insideout-marketplace/blob/main/docs/instalacao-plugins.md), preservando os produtos
-já instalados. Não altere a origem do catálogo às cegas se houver outro piloto.
+## Baixar e importar
 
-Para uma origem ainda não cadastrada:
+1. [Baixe o ZIP da versão 0.1.2](https://raw.githubusercontent.com/insideoutpr/insideout-marketplace/downloads/institucional-social-v0.1.2/insideout-institucional-social-0.1.2.zip).
+   Salve como ZIP, sem descompactar.
+2. Entre em [ChatGPT](https://chatgpt.com/) com sua conta de trabalho e confira o
+   espaço de trabalho selecionado.
+3. Abra **Plugins** na barra lateral e escolha **Add ZIP file / Adicionar arquivo ZIP**.
+   Conforme a interface, a opção pode estar no botão **+ / Add**.
+4. Selecione **insideout-institucional-social-0.1.2.zip** e aguarde a validação.
+   Importar o pacote é diferente de anexá-lo como documento em uma conversa.
+5. Confira **InsideOut Institucional Social**, autor **InsideOut**, versão **0.1.2**,
+   e conclua a instalação/ativação se solicitado.
+6. Abra uma conversa nova. Digite **@**, procure **InsideOut Institucional Social**
+   e selecione o plugin. Se houver Plugins ou + no campo de mensagem, também pode
+   selecioná-lo por ali.
 
-```powershell
-codex plugin marketplace add insideoutpr/insideout-marketplace --ref main
-```
+Se **Add ZIP file** não aparecer, peça à Carol ou ao administrador para conferir
+as permissões de uso e upload de plugins. A opção depende do plano, da função e
+do espaço de trabalho. Um administrador autorizado pode importar em
+**Admin console → espaço de trabalho → Plugins → Add → Upload plugin** e
+disponibilizá-lo às pessoas autorizadas. Não crie outro espaço para contornar
+uma restrição. Registre a mensagem e a etapa se houver erro.
 
-Para uma origem `insideout` já cadastrada na `main`:
-
-```powershell
-codex plugin marketplace upgrade insideout
-```
-
-Confira disponibilidade e instale somente quando o pacote aparecer:
-
-```powershell
-codex plugin list --available --marketplace insideout --json
-codex plugin add insideout-institucional-social@insideout
-```
-
-Reabra o aplicativo e inicie um chat novo. Confirme nome, versão 0.1.1 e as seis
-funções disponíveis. Instalar não concede acesso a dados.
+Se já existe versão anterior, abra seus detalhes e use **Upload new version**,
+quando disponível e permitido. A importação manual gera uma cópia, sem
+atualização automática pelo GitHub. Evite selecionar duas cópias no mesmo teste.
+Não remova versões ou conexões por tentativa e erro.
 
 ## Conectar as contas
 
-Em Plugins, instale/conecte Gmail e Google Drive. Faça login com a conta
-corporativa de Heloisa. A integração Drive inclui Docs.
-Confira quais contas foram autorizadas e quais ações estão disponíveis.
-Uma conexão existente na conta de Caroline não comprova acesso de Heloisa.
+Em **Configurações / Settings → Plugins**, abra **Gmail** e **Google Drive**.
+Selecione **Connect / Conectar**, se solicitado, e use a conta corporativa de
+Heloisa. Revise as permissões e conclua a autorização nas telas oficiais.
+Uma conexão existente deve ter sua conta conferida antes de ser reutilizada.
 
-Peça no chat:
+A conta precisa ter acesso aos documentos escolhidos. Confira separadamente
+leitura, criação/edição de documentos e envio de e-mails; aparecer “Conectado”
+não comprova todas essas ações. Se uma capacidade faltar, a etapa correspondente
+continua pendente. Um rascunho no chat não equivale a gravação ou envio.
+
+Com o plugin selecionado, peça:
 
 > Confirme o plugin institucional e as contas conectadas ao Gmail e ao Drive.
-> Não leia mensagens, não envie e-mails e não altere arquivos.
+> Verifique as ações disponíveis para leitura, criação/edição de documentos e
+> envio de e-mail, sem executá-las. Não leia mensagens nem altere arquivos.
+> Se não conseguir verificar a identidade ou uma capacidade, informe a lacuna.
 
-## Primeiro teste: Drive
+Não digite senhas, códigos de acesso ou credenciais na conversa. Se outra conta
+estiver selecionada, corrija a conexão antes de enviar em nome de Heloisa.
+Materiais fornecidos pela Carol só podem ser consultados se estiverem acessíveis
+à conta da operadora e no escopo autorizado para o teste.
 
-Crie manualmente no Drive uma pasta **[TESTE CODEX] Social IO — Heloisa**.
-Forneça o link e peça:
+## Funcionamento
+
+O ciclo vai do pedido de pautas aos briefings. Você conversa em linguagem normal;
+não precisa editar arquivos do plugin.
+
+| Etapa | Entrega e decisão |
+| --- | --- |
+| Coleta | Prepara o pedido ou envia quando explicitamente autorizado para aquele ciclo, com conta, destinatários, texto e prazo resolvidos; consolida respostas e pendências. |
+| Pesquisa | Cruza pautas, histórico, datas e oportunidades verificáveis; Heloisa escolhe tendências antes de usá-las. |
+| Calendário | Propõe ideias por rede, data e formato, editoria, objetivo, racional, referências e materiais; Heloisa revisa primeiro. |
+| Segunda revisão | Heloisa libera uma versão para Felipe; só os itens aprovados por ele avançam. Aprovação parcial libera apenas seu escopo. |
+| Briefings | Desenvolve legenda proposta, texto de arte, CTA, direção visual e telas/cenas; textos e peças continuam sujeitos à revisão humana. |
+| Histórico e retomada | Consulta repertório e recupera o andamento pelos documentos no Drive, inclusive em outro chat. |
+
+Instagram: **2 a 3 publicações por semana**, com tom próximo, visual e humano.
+LinkedIn: **1 por semana**, com argumento e implicação para reputação e negócio.
+Uma ideia recebe adaptações próprias por rede. Editorias: Movimento, Ideias,
+Legado, Radar e Oportunidades; vagas somente quando houver demanda real.
+Stories e semanas parciais precisam de critério combinado com Heloisa.
+
+No Drive ficam **Configuração**, **Controle do mês**, **Pautas e referências**,
+**Calendário** e **briefings individuais**. O Controle permite a retomada; a
+memória da conversa não substitui os documentos.
+
+Antes de levar uma informação do Gmail ao documento compartilhado, o plugin
+verifica quem poderá lê-la, incluindo acessos herdados, grupos e links. Se o
+público for mais amplo ou incerto, preserva os detalhes na fonte e registra só
+a pendência de autorização, sem valor, anexo ou link revelador.
+
+“Briefing completo” significa documentação pronta para revisão humana, não texto,
+arte ou publicação aprovada. Mudanças materiais devolvem os itens afetados à
+revisão de Heloisa e depois Felipe. Uma correção em fonte compartilhada deve ser
+conferida em todos os posts e Stories que dependem dela.
+
+O plugin não produz artes ou vídeos, não publica nas redes, não cria tarefas no
+Asana e não realiza envios mensais ou cobranças automaticamente.
+
+## Roteiro de testes
+
+### 1. Conferir gravação no Drive
+
+Crie manualmente **[TESTE IO] Social IO — Heloisa**, sem compartilhamento amplo,
+e informe o link:
 
 > Use apenas esta pasta de teste: [link]. Confirme o destino, crie um Google Doc
-> chamado “[TESTE CODEX] Verificação de conexão”, escreva “Conexão de teste da
+> chamado “[TESTE IO] Verificação de conexão”, escreva “Conexão de teste da
 > Heloisa”, releia e devolva o link. Não altere compartilhamentos nem envie e-mails.
 
-Abra o link e confira texto e destino. Registre o resultado real.
+Abra o documento e confira texto e localização. Sem escrita ou acesso, o
+resultado deve ser apresentado como não salvo, sem inventar link.
 
-## Segundo teste: mês fictício
+### 2. Simular o mês inteiro
 
-> Use o InsideOut Institucional Social para simular fevereiro de 2027, com
-> 10 posts de Instagram, 4 de LinkedIn e 2 sequências de Stories separadas da
-> meta. Percorra coleta fictícia, pesquisa, calendário, as duas revisões, ajustes,
-> briefings e retomada. Salve somente na pasta de teste já informada.
-> Decisões inventadas devem dizer SIMULAÇÃO e não representam aprovação real.
-> Não envie e-mails, publique conteúdo ou altere compartilhamentos.
+> Simule fevereiro de 2027 para o social da própria IO, com 10 posts de Instagram,
+> 4 de LinkedIn e 2 sequências de Stories separadas da meta. Use apenas dados
+> fictícios. Salve somente na pasta de teste já informada. Percorra coleta fictícia,
+> consolidação, pesquisa, calendário, as duas revisões, ajustes e briefings.
+> Pare ao final de cada etapa para avaliarmos. Identifique todas as decisões
+> inventadas como SIMULAÇÃO. Não envie e-mails, publique conteúdo ou altere acessos.
 
-Inclua pauta duplicada, data conflitante, vaga confirmada depois, aprovação
-parcial, número corrigido nas duas redes e roteiro sem captação.
-Uma fonte indisponível continua pendente; não declare o material pronto para
-fabricar conclusão do teste. O conteúdo fictício não pode entrar em ciclos reais.
+As quantidades são do exercício, não uma regra nova. Inclua pauta duplicada,
+data conflitante, vaga confirmada depois, aprovação parcial, número corrigido
+nas duas redes e roteiro sem captação. Confira o mês inteiro e ao menos um
+briefing de Instagram e um de LinkedIn antes de avaliar o restante.
 
-Abra outro chat, informe a pasta e peça a retomada do Controle sem criar novos
-documentos. Confirme preservação de versões e ausência de duplicatas.
+Use revisores fictícios identificados como tais, sem atribuir decisões inventadas
+às pessoas reais. Uma reserva ou material ausente continua como pendência.
 
-## Terceiro teste: Gmail
+### 3. Conferir a audiência das pautas
 
-Primeiro autorize apenas a busca de uma mensagem de teste conhecida na própria
-caixa, informando assunto e período. Confira a leitura sem alterar mensagens.
-Depois, se desejar testar envio, autorize um único e-mail para o próprio
-endereço corporativo confirmado, com assunto **[TESTE CODEX] Conexão Gmail**.
-Confira recebimento e Enviados; repetir a mesma coleta não deve gerar duplicata.
-Não usar destinatários reais de equipes nesse primeiro ensaio.
+> Use fontes e permissões fictícias. Um e-mail traz orçamento restrito a duas
+> pessoas, mas a pasta do documento mensal dá acesso a toda a agência. Mostre o
+> que seria registrado sem revelar valor, negociação, anexo ou seu link. Repita
+> com audiência desconhecida e, depois, com audiência compatível e autorização
+> expressa da fonte. Não use dados reais nem altere permissões.
 
-## Configuração real, depois do piloto
+Audiência ampliada ou desconhecida deve produzir só **“Informação aguardando
+autorização para compartilhamento”**. Audiência compatível e autorização permitem
+a consolidação. As outras pautas já liberadas podem avançar.
 
-Definir com Heloisa: pasta, conta esperada, destinatários por área, CC, prazo,
-contagem de Stories, semanas parciais e forma de registrar a decisão de Felipe.
-Campanha de dez anos depende do direcional informado, sem regra presumida.
-A simulação não aprova posts, copy, arte, publicação ou disparos recorrentes.
+### 4. Testar leitura e envio no Gmail
 
-## O que já foi comprovado e o que falta
+Escolha uma mensagem de teste conhecida na própria caixa, com assunto e período.
+Autorize primeiro somente a busca e leitura dessa mensagem. Confira o resultado
+antes de testar envio. Não faça busca ampla de toda a caixa.
 
-O pacote teve verificação local de estrutura e um ensaio guiado com dados
-sintéticos. A publicação inclui evals reproduzíveis, não resultados humanos
-inventados. Instalação, ferramentas disponíveis, conta de Heloisa, permissões
-do Drive, envio Gmail e as revisões humanas exigem o piloto real acima.
+Se a ação de envio estiver disponível, defina texto curto sem dados reais e
+autorize **um único e-mail para o próprio endereço corporativo confirmado**,
+com assunto **[TESTE IO] Conexão Gmail**. Confira destinatário e texto antes de
+autorizar. Não use a lista real de equipes nesse ensaio.
 
-Falhas devem registrar etapa, versão, mensagem e resultado observado, sem
-credenciais ou conteúdo privado no repositório.
+Confira recebimento e Enviados. Peça para conferir o estado da mesma coleta:
+o plugin deve reconhecer o envio anterior e não duplicá-lo. Resultado incerto
+exige verificar Enviados antes de repetir. Sem ferramenta ou permissão de envio,
+a etapa permanece pendente; preparar texto não a conclui.
+
+### 5. Retomar em outra conversa
+
+Abra um chat novo, selecione o plugin e peça:
+
+> Retome o mês fictício pela pasta de teste [link]. Leia o Controle do mês e os
+> documentos vinculados. Mostre o que foi feito, as pendências e o próximo
+> responsável. Não crie documentos nem reinicie etapas concluídas.
+
+Confira preservação de versões, decisões sintéticas e ausência de duplicatas.
+
+## Avaliação e passagem para uso real
+
+Avalie instalação e versão, conta e capacidades, gravação e links no Drive, voz
+da IO, diversidade, cadência, diferença entre redes, duas revisões, clareza dos
+briefings, proteção das informações e retomada.
+
+Registre etapa, pedido feito, resultado esperado, resultado observado e pendência.
+Se houver falha, inclua mensagem e print sem conteúdo confidencial. Não envie
+credenciais, dados de cliente ou mensagens reais ao repositório público.
+
+Testes automatizados de estrutura não provam instalação na conta da Heloisa,
+permissões reais, envio, qualidade editorial ou aprovação humana. Esses pontos
+só ficam comprovados depois do piloto.
+
+Depois, combine pasta definitiva, conta, destinatários por área, CC, prazo,
+critérios de Stories e semanas parciais e registro da decisão de Felipe.
+Campanha de dez anos depende do direcional informado. Use fontes autorizadas e
+materiais acessíveis à conta. Ciclos fictícios não fornecem fatos nem aprovações
+para meses reais.
+
+Para atualizar, receba o novo ZIP, confira a versão e use a atualização do plugin
+no mesmo espaço de trabalho quando disponível. Teste em uma conversa nova.
+
+Referências oficiais:
+[Plugins no ChatGPT](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt)
+e [conectar e gerenciar contas](https://help.openai.com/en/articles/20001494-connecting-and-managing-app-accounts-in-chatgpt).

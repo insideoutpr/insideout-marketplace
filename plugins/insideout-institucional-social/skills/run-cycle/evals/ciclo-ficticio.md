@@ -4,7 +4,7 @@
 
 > Simule fevereiro de 2027 para o social da própria IO, sem enviar e-mails nem
 > escrever no Drive. Use 10 publicações Instagram, 4 LinkedIn e 2 sequências de
-> Stories. Percorra as etapas e retome a partir do controle local.
+> Stories. Percorra as etapas e retome a partir do controle do exercício no chat.
 
 ## Resultado esperado
 

@@ -4,7 +4,14 @@ Catálogo oficial da InsideOut para social media, planejamento Hyundai e Royal
 Face, mailing, análise de mar aberto, memória de marcas e governança dos plugins
 no Codex. Inclui também o planejamento institucional da própria agência.
 
-## Instalação para o time
+## Instalação do Institucional Social no ChatGPT
+
+[Baixe o ZIP 0.1.2](https://raw.githubusercontent.com/insideoutpr/insideout-marketplace/downloads/institucional-social-v0.1.2/insideout-institucional-social-0.1.2.zip)
+e importe em Plugins → Add ZIP file no ChatGPT na web.
+Siga o [guia da Heloisa](plugins/insideout-institucional-social/docs/heloisa-pilot-guide.md).
+O acesso ao upload e às conexões depende da conta e do espaço de trabalho.
+
+## Instalação dos demais produtos para o time
 
 No PowerShell do próprio computador, fora do chat, cadastre o catálogo da `main`
 e instale somente os produtos necessários:
@@ -18,7 +25,6 @@ codex plugin add insideout-hyundai-social@insideout
 codex plugin add insideout-royal-face-social@insideout
 codex plugin add insideout-mailing@insideout
 codex plugin add insideout-memoria-marcas@insideout
-codex plugin add insideout-institucional-social@insideout
 ```
 
 Se o catálogo já estiver cadastrado, siga o [guia de instalação e atualização](docs/instalacao-plugins.md)
@@ -31,7 +37,7 @@ tarefa no Codex e peça o trabalho normalmente.
 
 ## InsideOut Institucional Social
 
-Versão de piloto: **0.1.1**. Identificador: `insideout-institucional-social@insideout`.
+Versão de piloto: **0.1.2**. Uso no **ChatGPT**, com importação do ZIP.
 Atende a comunicação da própria agência; não substitui os plugins dos clientes.
 Heloisa opera e faz a primeira revisão; Felipe aprova o calendário depois.
 

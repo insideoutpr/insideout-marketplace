@@ -12,8 +12,9 @@ publicações, recibos e decisões como sintéticos. Endereços de exemplo usam 
 domínio reservado `.invalid`; nunca enviá-los. Não reutilize listas de pessoas,
 contatos ou resultados reais para tornar o cenário mais convincente.
 
-Sem pasta Drive de teste indicada, execute localmente e registre **não salvo no
-Drive**. Use arquivos de e-mail não enviados e recibos locais com `real_sent=false`,
+Sem pasta Drive de teste indicada, execute na conversa e em arquivos gerados pelo
+ChatGPT, registrando **não salvo no Drive**. Use mensagens de e-mail não enviadas
+e recibos do exercício com `real_sent=false`,
 sem inventar IDs do Gmail. Operações reais nos conectores exigem conta, destino
 e escopo de teste explícitos. Instalar o pacote não é evidência de conexão.
 

@@ -8,7 +8,7 @@
     "index": ".agent-smith/index.json",
     "skills": "plugins"
   },
-  "lastUpdated": "2026-12-11T00:00:00Z",
+  "lastUpdated": "2026-12-29T21:27:20.759Z",
   "components": [
     {
       "id": "mcp:insideout-hyundai-social:airtable",
@@ -262,7 +262,7 @@
       "name": "run-cycle",
       "plugin": "insideout-institucional-social",
       "canonicalPath": "plugins/insideout-institucional-social/skills/run-cycle/SKILL.md",
-      "description": "Configura, conduz e retoma o social institucional com Heloisa e documentos no Drive."
+      "description": "Configura, conduz e retoma o social institucional no ChatGPT, com Heloisa e documentos no Drive."
     },
     {
       "id": "skill:insideout-institucional-social:collect-pautas",

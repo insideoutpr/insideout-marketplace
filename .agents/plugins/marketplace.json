@@ -96,7 +96,7 @@
     },
     {
       "name": "insideout-institucional-social",
-      "description": "Comunicação da própria Inside Out: coleta no Gmail, calendário e briefings no Drive, com revisão Heloisa e Felipe.",
+      "description": "Social da própria Inside Out no ChatGPT: coleta no Gmail, calendário e briefings no Drive, com duas revisões. Piloto por ZIP.",
       "source": {
         "source": "local",
         "path": "./plugins/insideout-institucional-social"

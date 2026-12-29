@@ -1,7 +1,7 @@
 interface:
   display_name: "Conduzir o mês da IO"
   short_description: "Inicie ou retome o planejamento mensal da IO."
-  default_prompt: "Use $run-cycle para o social institucional da própria Inside Out."
+  default_prompt: "Conduza o mês da própria Inside Out no ChatGPT."
 
 policy:
   allow_implicit_invocation: true

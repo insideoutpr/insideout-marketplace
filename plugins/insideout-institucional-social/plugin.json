@@ -1,10 +1,18 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "insideout-institucional-social",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Planejamento da comunicação da própria Inside Out: coleta por e-mail, grid de Instagram e LinkedIn, revisões de Heloisa e Felipe e briefings no Drive.",
-  "author": { "name": "InsideOut" },
-  "keywords": ["insideout", "institucional", "grid", "social", "google-drive"],
+  "author": {
+    "name": "InsideOut"
+  },
+  "keywords": [
+    "insideout",
+    "institucional",
+    "grid",
+    "social",
+    "google-drive"
+  ],
   "extensions": {
     "com.openai": {
       "apps": "./.app.json",
@@ -12,10 +20,13 @@
       "interface": {
         "displayName": "InsideOut Institucional Social",
         "shortDescription": "Da coleta de pautas aos briefings da IO.",
-        "longDescription": "Heloisa conduz o mês da própria agência: coleta de pautas por Gmail, pesquisa, calendário no Drive, revisão de Heloisa, aprovação de Felipe e briefings completos. Instagram de 2 a 3 posts por semana e LinkedIn de 1 por semana. Vagas sob demanda. Sem produção de mídia ou publicação nesta versão.",
+        "longDescription": "No ChatGPT, Heloisa conduz o mês da própria agência: coleta de pautas no Gmail, pesquisa, calendário no Drive, revisão de Heloisa, aprovação de Felipe e briefings completos. Importação por ZIP, com contas conectadas individualmente. Instagram de 2 a 3 posts por semana e LinkedIn de 1. Vagas sob demanda. Sem produção de mídia ou publicação.",
         "developerName": "InsideOut",
         "category": "Productivity",
-        "capabilities": ["Read", "Write"],
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
         "brandColor": "#465E68",
         "logo": "./assets/logo-colorido.png",
         "defaultPrompt": [
