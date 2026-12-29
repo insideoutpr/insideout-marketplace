@@ -6,7 +6,7 @@ no Codex. Inclui também o planejamento institucional da própria agência.
 
 ## Instalação do Institucional Social no ChatGPT
 
-[Baixe o ZIP 0.1.2](https://github.com/insideoutpr/insideout-marketplace/releases/download/insideout-institucional-social-v0.1.2/insideout-institucional-social-0.1.2.zip)
+[Baixe o ZIP 0.1.2](https://raw.githubusercontent.com/insideoutpr/insideout-marketplace/downloads/institucional-social-v0.1.2/insideout-institucional-social-0.1.2.zip)
 e importe em Plugins → Add ZIP file no ChatGPT na web.
 Siga o [guia da Heloisa](plugins/insideout-institucional-social/docs/heloisa-pilot-guide.md).
 O acesso ao upload e às conexões depende da conta e do espaço de trabalho.

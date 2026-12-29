@@ -6,7 +6,7 @@ aprova o calendário depois.
 
 ## Instalar no ChatGPT
 
-[Baixar o plugin 0.1.2 em ZIP](https://github.com/insideoutpr/insideout-marketplace/releases/download/insideout-institucional-social-v0.1.2/insideout-institucional-social-0.1.2.zip).
+[Baixar o plugin 0.1.2 em ZIP](https://raw.githubusercontent.com/insideoutpr/insideout-marketplace/downloads/institucional-social-v0.1.2/insideout-institucional-social-0.1.2.zip).
 Abra ChatGPT na web, confira sua conta/espaço de trabalho e entre em
 **Plugins → Add ZIP file / Adicionar arquivo ZIP**. Selecione o ZIP sem
 descompactar, aguarde a validação e conclua a instalação se solicitado.

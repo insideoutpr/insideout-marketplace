@@ -13,7 +13,7 @@ Heloisa. A importação é feita na área de Plugins com o arquivo ZIP.
 
 ## Baixar e importar
 
-1. [Baixe o ZIP da versão 0.1.2](https://github.com/insideoutpr/insideout-marketplace/releases/download/insideout-institucional-social-v0.1.2/insideout-institucional-social-0.1.2.zip).
+1. [Baixe o ZIP da versão 0.1.2](https://raw.githubusercontent.com/insideoutpr/insideout-marketplace/downloads/institucional-social-v0.1.2/insideout-institucional-social-0.1.2.zip).
    Salve como ZIP, sem descompactar.
 2. Entre em [ChatGPT](https://chatgpt.com/) com sua conta de trabalho e confira o
    espaço de trabalho selecionado.
