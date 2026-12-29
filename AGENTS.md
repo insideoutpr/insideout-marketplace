@@ -159,3 +159,11 @@ separada e destrutiva.
 Antes de entregar, confira o diff, rode a validação proporcional à mudança e
 declare o que foi comprovado, o que permanece pendente e qualquer gate que
 dependa de Airtable, geração paga ou aprovação humana.
+
+## Institucional Social — ambiente da operadora
+
+O insideout-institucional-social é usado pela Heloisa no **ChatGPT**, com importação
+de ZIP pela área de Plugins. Guias, exemplos, e-mails e testes da operadora não
+devem orientar instalação por terminal. O pacote para ela usa plugin.json na raiz,
+sem o adaptador de compatibilidade do catálogo. Preserve as demais distribuições
+do repositório. Esta preferência explícita também vale para futuras revisões.

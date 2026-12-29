@@ -5,11 +5,15 @@ from pathlib import Path
 import shutil
 import tempfile
 import unittest
+import sys
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location("institutional_validator", ROOT / "scripts/validate_institucional_skills.py")
 validator = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(validator)
+sys.path.insert(0, str(ROOT / "scripts"))
+from build_institucional_zip import build
 
 class Distribution(unittest.TestCase):
     def setUp(self):
@@ -32,6 +36,53 @@ class Distribution(unittest.TestCase):
 
     def test_complete_distribution_passes(self):
         self.assertEqual(validator.validate(self.root), [])
+
+    def test_chatgpt_zip_is_portable_and_self_contained(self):
+        archive = self.root / "pilot.zip"
+        build(self.plugin, archive)
+        with ZipFile(archive) as zipped:
+            names = zipped.namelist()
+            self.assertIn("plugin.json", names)
+            self.assertIn(".app.json", names)
+            self.assertEqual(len([p for p in names if p.endswith("/SKILL.md")]), 6)
+            self.assertFalse(any("codex" in p.lower() for p in names))
+            for name in names:
+                if Path(name).suffix in {".md", ".json", ".yaml"}:
+                    self.assertNotRegex(zipped.read(name).decode("utf-8").lower(), r"\bcodex\b|\bpowershell\b|\$run-cycle")
+            isolated = self.root / "extracted"
+            zipped.extractall(isolated)
+        self.assertEqual(validator.validate_package(isolated), [])
+
+    def test_root_manifest_cannot_be_replaced_by_compatibility_manifest(self):
+        (self.plugin / "plugin.json").unlink()
+        self.assertIn("Missing or invalid portable root manifest", validator.validate_package(self.plugin))
+
+    def test_chatgpt_guide_rejects_terminal_regression(self):
+        with (self.plugin / "docs/heloisa-pilot-guide.md").open("a", encoding="utf-8") as file:
+            file.write("\nRun codex --version in PowerShell.\n")
+        self.assertTrue(any("Non-ChatGPT installation instructions" in error
+                            for error in validator.validate_package(self.plugin)))
+
+    def test_chatgpt_guide_version_cannot_drift(self):
+        path = self.plugin / "docs/heloisa-pilot-guide.md"
+        version = json.loads((self.plugin / "plugin.json").read_text(encoding="utf-8"))["version"]
+        path.write_text(path.read_text(encoding="utf-8").replace(version, "0.0.0"), encoding="utf-8")
+        self.assertTrue(any("Outdated user guide version" in error
+                            for error in validator.validate_package(self.plugin)))
+
+    def test_portable_onboarding_path_cannot_escape(self):
+        self.edit("plugins/insideout-institucional-social/plugin.json",
+                  lambda d: d["extensions"]["com.openai"].update(onboardingSkill="../../README.md"))
+        self.assertIn("Invalid portable dependency: onboardingSkill", validator.validate_package(self.plugin))
+
+    def test_portable_logo_must_be_packaged(self):
+        (self.plugin / "assets/logo-colorido.png").unlink()
+        self.assertIn("Invalid portable dependency: logo", validator.validate_package(self.plugin))
+
+    def test_build_rejects_incomplete_plugin(self):
+        (self.plugin / "references/drive.md").unlink()
+        with self.assertRaises(ValueError):
+            build(self.plugin, self.root / "pilot.zip")
 
     def test_isolated_plugin_resolves_without_repository(self):
         with tempfile.TemporaryDirectory() as folder:

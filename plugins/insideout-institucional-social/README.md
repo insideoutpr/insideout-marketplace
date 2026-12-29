@@ -1,61 +1,55 @@
-# InsideOut Institucional Social — 0.1.1
+# InsideOut Institucional Social — 0.1.2
 
-Plugin para Heloisa conduzir o social da própria agência, da coleta por e-mail aos
-briefings completos no Drive. Calendário: Heloisa revisa primeiro, Felipe aprova
-depois. Peças e publicação são etapas posteriores, fora desta versão.
+Plugin para Heloisa conduzir a comunicação da própria Inside Out no **ChatGPT**,
+da coleta de pautas aos briefings no Drive. Heloisa revisa primeiro; Felipe
+aprova o calendário depois.
 
-## Começar
+## Instalar no ChatGPT
 
-Instale este pacote pelo fluxo de plugins compatível com seu ambiente. Ele declara
-Gmail e Google Drive como conexões necessárias. Instalar não conecta uma conta,
-concede acesso a pastas ou envia mensagens. A conta da Heloisa e a pasta operacional
-serão verificadas no primeiro uso. Disponibilidade no catálogo depende da publicação desta revisão na origem
-selecionada. Consulte o [guia do piloto](docs/heloisa-pilot-guide.md).
+[Baixar o plugin 0.1.2 em ZIP](https://github.com/insideoutpr/insideout-marketplace/releases/download/insideout-institucional-social-v0.1.2/insideout-institucional-social-0.1.2.zip).
+Abra ChatGPT na web, confira sua conta/espaço de trabalho e entre em
+**Plugins → Add ZIP file / Adicionar arquivo ZIP**. Selecione o ZIP sem
+descompactar, aguarde a validação e conclua a instalação se solicitado.
+Abra uma conversa nova e selecione **InsideOut Institucional Social** com @.
 
-Peça: “Configure o fluxo da Heloisa para o social institucional da Inside Out.”
-Definam a pasta do Drive, conta esperada, destinatários por área e prazo. Esses
-dados foram deixados pendentes de propósito. Não use a conta de Caroline para
-simular o envio em nome da Heloisa. Configuração sem destinatários permite
-planejamento preliminar, mas impede envio de coleta.
+A opção de upload depende das permissões da conta e do espaço de trabalho.
+Se não aparecer, peça apoio à Carol ou ao administrador. Importar o pacote é
+diferente de anexá-lo como documento em um chat. Uma cópia importada não recebe
+atualizações automáticas do GitHub; use Upload new version quando disponível.
 
-## Pedidos de uso
+Conecte **Gmail** e **Google Drive** da Heloisa em Configurações → Plugins e
+confira separadamente leitura, escrita no Drive e envio de e-mail. Instalar
+não conecta contas nem concede acesso a mensagens ou pastas.
 
-- “Vamos preparar o grid da própria IO de dezembro de 2026.”
-- “Envie o pedido de pautas deste mês à lista configurada, com o prazo definido.”
-- “Leia os retornos da coleta e mostre o que falta por área.”
-- “Ajuste o calendário conforme esta revisão da Heloisa.”
-- “Heloisa liberou esta versão para revisão do Felipe.”
-- “Registre esta decisão do Felipe para os posts indicados.”
-- “Prepare os briefings dos posts aprovados.”
-- “Retome o mês e mostre pendências e próximos responsáveis.”
+Leia o [guia completo de instalação e testes](docs/heloisa-pilot-guide.md).
 
-## Drive
+## Funcionamento
 
-Configuração permanente, Controle do mês, Pautas e referências, Calendário e
-briefings individuais mantêm o trabalho acessível e permitem retomada em outro
-chat. Não há banco Airtable nem alteração automática de compartilhamentos.
+- Coleta autorizada pelo Gmail, consolidação de fontes e pendências.
+- Pesquisa do mês, referências e histórico editorial do perfil oficial.
+- Calendário para Instagram (2–3 posts/semana) e LinkedIn (1/semana), com tons próprios.
+- Editorias Movimento, Ideias, Legado, Radar e Oportunidades; vagas sob demanda.
+- Primeira revisão de Heloisa; só depois, liberação da versão para Felipe.
+- Briefings com textos propostos, direção visual e materiais dos itens aprovados.
+- Retomada por Configuração, Controle do mês, pautas, calendário e briefings no Drive.
 
-## Primeira validação com Heloisa
+A audiência do documento precisa poder receber cada informação trazida do Gmail.
+Detalhes restritos ficam na fonte quando o público do destino for ampliado ou
+incerto. O plugin registra a pendência sem revelar conteúdo nem ampliar acessos.
 
-Faça um piloto antes do uso operacional amplo. Pode começar com materiais
-históricos ou sintéticos sem enviar e-mails. Confiram o primeiro take, as duas
-revisões, os briefings e a retomada. Um piloto de envio exige conta, destinatários,
-prazo e autorização explícitos. Nenhum e-mail real é disparado pelos testes do
-pacote. Stories, semanas parciais e direcional de dez anos ainda precisam de decisão.
+Briefing completo não significa texto, arte ou publicação aprovada. Mudanças
+materiais reabrem a revisão dos itens afetados. Produção de mídia, publicação,
+Asana, cobranças e disparos recorrentes ficam fora desta versão.
 
-Para um ensaio completo, peça “Simule um mês fictício da IO, sem enviar e-mails
-nem escrever no Drive”. O modo de simulação registra fontes, decisões e recibos
-como sintéticos e os exclui de ciclos reais. Alterações de uma fonte compartilhada
-devem ser conferidas também nos demais posts e Stories ligados à pauta.
+## Começar o piloto
 
-## Estrutura
+Crie no Drive **[TESTE IO] Social IO — Heloisa** e siga o guia: conexão e gravação,
+mês fictício, duas revisões, briefings, proteção das pautas, Gmail controlado e
+retomada em outro chat. O teste não envia aos times nem muda compartilhamentos.
 
-Seis skills: run-cycle, collect-pautas, research-month, generate-grid,
-generate-briefings e curate-history. Referências compartilham contratos de
-operação, editorial, Drive, configuração e histórico. Assets contêm modelos de
-documentos e os logotipos oficiais. O pacote distribui instruções e modelos;
-as ações são executadas pelo agente com as ferramentas oficiais conectadas.
+Peça: “Configure o fluxo da Heloisa para o social institucional da Inside Out
+no ChatGPT. Use somente a pasta de teste que vou informar e não envie e-mails.”
 
-As seis skills usam caminhos literais relativos ao seu `SKILL.md` para referências
-e modelos compartilhados, como nos demais plugins do catálogo. Esses arquivos
-continuam dentro deste pacote; não distribua somente uma pasta de skill.
+Destinatários, prazo, Stories, semanas parciais e direcional de dez anos são
+resolvidos com Heloisa antes das ações correspondentes. Falta de ferramenta
+ou acesso deve aparecer como pendência, não como teste aprovado.

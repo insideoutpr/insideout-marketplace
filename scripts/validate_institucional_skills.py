@@ -12,6 +12,30 @@ def validate_package(plugin):
     """Check the isolated distributable, including literal shared dependencies."""
     plugin = Path(plugin).resolve()
     errors = []
+    try:
+        portable = json.loads((plugin / "plugin.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return ["Missing or invalid portable root manifest"]
+    if portable.get("$schema") != "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json" or portable.get("name") != NAME:
+        errors.append("Invalid portable package identity")
+    extension = portable.get("extensions", {}).get("com.openai", {})
+    for key in ("apps", "onboardingSkill"):
+        target = extension.get(key, "")
+        destination = (plugin / target).resolve()
+        if not target.startswith("./") or not destination.is_relative_to(plugin) or not destination.is_file():
+            errors.append("Invalid portable dependency: " + key)
+    target = extension.get("interface", {}).get("logo", "")
+    destination = (plugin / target).resolve()
+    if not target.startswith("./") or not destination.is_relative_to(plugin) or not destination.is_file():
+        errors.append("Invalid portable dependency: logo")
+    for relative in ("README.md", "docs/heloisa-pilot-guide.md"):
+        doc = plugin / relative
+        if doc.is_file():
+            text = doc.read_text(encoding="utf-8")
+            if portable.get("version", "VERSION_MISSING") not in text:
+                errors.append("Outdated user guide version: " + relative)
+            if re.search(r"\bcodex\b|\bpowershell\b", text, re.I):
+                errors.append("Non-ChatGPT installation instructions: " + relative)
     for path in plugin.rglob("*"):
         if not path.is_file():
             continue
